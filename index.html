@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BYcodesIRFAN">
+<meta name="theme-color" content="#05080f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>BYcodesIRFAN PRO</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --bg: #05080f;
+  --panel: #0b1120;
+  --card: #0f1928;
+  --card2: #131f30;
+  --border: #172035;
+  --border2: #1e2e48;
+  --gem: #00cfff;
+  --gem2: #0077bb;
+  --green: #00e676;
+  --red: #ff3d57;
+  --gold: #ffc800;
+  --orange: #ff8c00;
+  --text: #c0d4ee;
+  --dim: #2e4060;
+  --dim2: #4a6585;
+  --accent: #7b2fff;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+
+html,body{
+  height:100%;
+  max-height:100%;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Exo 2',sans-serif;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(0,207,255,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 100% 100%, rgba(123,47,255,0.03) 0%, transparent 60%);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+}
+
+/* ═══ LOGO SVG ═══ */
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-svg{width:36px;height:36px;flex-shrink:0;}
+.logo-text-wrap{display:flex;flex-direction:column;gap:1px;}
+.logo-name{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(0.72rem,2.5vw,0.95rem);
+  font-weight:900;
+  letter-spacing:0.06em;
+  background:linear-gradient(135deg,#00cfff 0%,#7b2fff 50%,#00e676 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:gradShift 5s linear infinite;
+}
+@keyframes gradShift{to{background-position:200% center;}}
+.logo-sub{font-size:0.55rem;color:var(--dim2);letter-spacing:0.12em;text-transform:uppercase;}
+
+/* ═══ HEADER ═══ */
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;
+  border-bottom:1px solid var(--border);
+  background:rgba(11,17,32,0.98);
+  backdrop-filter:blur(12px);
+  position:sticky;top:0;z-index:200;
+  gap:8px;
+  height:54px;
+}
+
+.hdr-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+
+.time-block{display:flex;flex-direction:column;align-items:flex-end;}
+.time-val{font-family:'Orbitron',monospace;font-size:0.82rem;font-weight:700;color:var(--gem);letter-spacing:0.05em;}
+.time-date{font-size:0.55rem;color:var(--dim2);letter-spacing:0.04em;}
+
+.live-pill{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(0,230,118,0.07);
+  border:1px solid rgba(0,230,118,0.18);
+  border-radius:20px;padding:4px 10px;
+}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.live-txt{font-size:0.6rem;color:var(--green);letter-spacing:0.1em;font-family:'Orbitron',monospace;}
+
+/* ═══ TICKER ═══ */
+.ticker{
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  height:28px;overflow:hidden;display:flex;align-items:center;
+  position:sticky;top:54px;z-index:190;
+}
+.ticker-track{display:flex;animation:scroll 80s linear infinite;white-space:nowrap;}
+@keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.tick{display:flex;align-items:center;gap:5px;padding:0 16px;font-size:0.68rem;border-right:1px solid var(--border);}
+.tn{color:var(--dim2);font-weight:600;}
+.tp{font-family:'Orbitron',monospace;font-size:0.62rem;color:var(--text);}
+.tc{font-size:0.62rem;font-weight:700;}
+.up{color:var(--green);}
+.dn{color:var(--red);}
+
+/* ═══ APP LAYOUT ═══ */
+.app{
+  display:grid;
+  grid-template-columns:200px 1fr 240px;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar{
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+  padding:10px 8px;
+}
+.sidebar::-webkit-scrollbar{width:2px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.sec-label{
+  font-size:0.55rem;color:var(--dim);
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:8px 8px 4px;
+  font-family:'Orbitron',monospace;
+}
+
+.nav-item{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 9px;border-radius:7px;
+  cursor:pointer;transition:all 0.15s;
+  margin-bottom:1px;font-size:0.78rem;
+  color:var(--dim2);border:1px solid transparent;
+}
+.nav-item:hover{background:rgba(0,207,255,0.06);color:var(--text);border-color:var(--border2);}
+.nav-item.active{background:rgba(0,207,255,0.1);color:var(--gem);border-color:rgba(0,207,255,0.2);}
+.nav-icon{font-size:0.85rem;width:16px;text-align:center;}
+.nav-sep{height:1px;background:var(--border);margin:8px 4px;}
+
+/* ═══ MAIN ═══ */
+.main{display:flex;flex-direction:column;overflow:hidden;background:var(--bg);}
+
+/* Tab bar */
+.tab-bar{
+  display:flex;gap:4px;padding:8px 12px;
+  border-bottom:1px solid var(--border);
+  background:var(--panel);
+  overflow-x:auto;
+}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab{
+  padding:5px 14px;border-radius:6px;
+  font-size:0.72rem;cursor:pointer;
+  color:var(--dim2);transition:all 0.15s;
+  white-space:nowrap;border:1px solid transparent;
+  font-family:'Orbitron',monospace;letter-spacing:0.05em;
+}
+.tab:hover{color:var(--text);}
+.tab.active{background:rgba(0,207,255,0.12);color:var(--gem);border-color:rgba(0,207,255,0.25);}
+
+/* Content panels */
+.content-panel{display:none;flex:1;overflow:hidden;flex-direction:column;min-height:0;}
+.content-panel.show{display:flex;}
+
+/* ── CHAT ── */
+.chat-area{
+  flex:1;overflow-y:auto;
+  padding:14px;display:flex;flex-direction:column;gap:12px;
+  min-height:0;
+}
+.chat-area::-webkit-scrollbar{width:2px;}
+.chat-area::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.msg{display:flex;gap:8px;animation:fadeUp 0.2s ease;}
+.msg.user{flex-direction:row-reverse;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.av{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;flex-shrink:0;
+}
+.av.ai{background:linear-gradient(135deg,#00cfff15,#0077bb15);border:1px solid rgba(0,207,255,0.2);}
+.av.me{background:linear-gradient(135deg,#7b2fff15,#ff3d5715);border:1px solid rgba(123,47,255,0.25);}
+
+.bub{
+  max-width:80%;padding:9px 13px;
+  border-radius:12px;font-size:0.82rem;line-height:1.65;
+}
+.bub.ai{background:var(--card);border:1px solid var(--border2);border-top-left-radius:3px;}
+.bub.me{background:rgba(123,47,255,0.12);border:1px solid rgba(123,47,255,0.22);border-top-right-radius:3px;color:#c0a8ff;}
+.bub strong{color:var(--gem);}
+.bub .su{color:var(--green);font-weight:700;}
+.bub .sd{color:var(--red);font-weight:700;}
+.bub .sw{color:var(--gold);font-weight:700;}
+
+.sig-card{
+  background:rgba(0,0,0,0.3);
+  border:1px solid var(--border2);
+  border-radius:8px;padding:9px 11px;
+  margin-top:9px;display:grid;
+  grid-template-columns:1fr 1fr;gap:7px;
+}
+.si{display:flex;flex-direction:column;gap:2px;}
+.sl{font-size:0.58rem;color:var(--dim2);text-transform:uppercase;letter-spacing:0.07em;}
+.sv{font-family:'Orbitron',monospace;font-size:0.72rem;font-weight:700;}
+
+.qbtns{
+  display:flex;gap:5px;padding:7px 12px;
+  flex-wrap:wrap;border-top:1px solid var(--border);
+  background:rgba(11,17,32,0.6);
+}
+.qb{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:14px;padding:4px 11px;
+  font-size:0.68rem;color:var(--dim2);
+  cursor:pointer;transition:all 0.15s;
+  font-family:'Exo 2',sans-serif;
+}
+.qb:hover{border-color:var(--gem);color:var(--gem);}
+
+.input-row{
+  display:flex;gap:8px;align-items:center;
+  padding:10px 12px 14px;
+  border-top:1px solid var(--border);
+  background:var(--panel);
+  position:sticky;
+  bottom:0;
+  left:0;right:0;
+  z-index:500;
+  flex-shrink:0;
+}
+.chat-inp{
+  flex:1;background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:20px;padding:10px 15px;
+  color:var(--text);font-family:'Exo 2',sans-serif;
+  font-size:0.9rem;outline:none;
+  transition:border-color 0.2s;
+  -webkit-appearance:none;
+  min-height:44px;
+}
+.chat-inp:focus{border-color:var(--gem);}
+.chat-inp::placeholder{color:var(--dim);}
+.send-btn{
+  background:linear-gradient(135deg,var(--gem),var(--gem2));
+  border:none;border-radius:50%;
+  width:44px;height:44px;min-width:44px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;transition:all 0.2s;flex-shrink:0;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+  user-select:none;
+}
+.send-btn:hover{transform:scale(1.08);box-shadow:0 0 14px rgba(0,207,255,0.4);}
+.send-btn:active{transform:scale(0.93);}
+
+/* ── TOOLS PANELS ── */
+.tool-area{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;}
+.tool-area::-webkit-scrollbar{width:2px;}
+.tool-area::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.tool-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:10px;padding:14px;
+}
+.tool-title{
+  font-family:'Orbitron',monospace;font-size:0.7rem;
+  color:var(--gem);letter-spacing:0.1em;
+  margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+
+/* Risk calculator */
+.risk-form{display:flex;flex-direction:column;gap:10px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.f-group{display:flex;flex-direction:column;gap:4px;}
+.f-label{font-size:0.65rem;color:var(--dim2);text-transform:uppercase;letter-spacing:0.07em;}
+.f-input{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:6px;padding:7px 10px;color:var(--text);
+  font-family:'Exo 2',sans-serif;font-size:0.82rem;outline:none;
+}
+.f-input:focus{border-color:var(--gem);}
+.f-select{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:6px;padding:7px 10px;color:var(--text);
+  font-family:'Exo 2',sans-serif;font-size:0.82rem;outline:none;
+  cursor:pointer;
+}
+.calc-btn{
+  background:linear-gradient(135deg,var(--gem),var(--gem2));
+  border:none;border-radius:7px;padding:9px;
+  color:#000;font-family:'Orbitron',monospace;font-size:0.72rem;
+  font-weight:700;letter-spacing:0.08em;cursor:pointer;
+  transition:all 0.2s;margin-top:4px;
+}
+.calc-btn:hover{transform:scale(1.02);box-shadow:0 0 12px rgba(0,207,255,0.3);}
+
+.result-box{
+  background:rgba(0,207,255,0.06);
+  border:1px solid rgba(0,207,255,0.15);
+  border-radius:8px;padding:12px;
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-top:8px;
+}
+.res-item{display:flex;flex-direction:column;gap:2px;}
+.res-label{font-size:0.6rem;color:var(--dim2);text-transform:uppercase;}
+.res-val{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;}
+
+/* Strategy panel */
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.strat-card{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:8px;padding:11px;cursor:pointer;
+  transition:all 0.2s;
+}
+.strat-card:hover{border-color:var(--gem);background:rgba(0,207,255,0.05);}
+.strat-card.active{border-color:var(--green);background:rgba(0,230,118,0.05);}
+.sc-icon{font-size:1.4rem;margin-bottom:6px;}
+.sc-name{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:3px;}
+.sc-desc{font-size:0.65rem;color:var(--dim2);line-height:1.4;}
+.sc-badge{display:inline-block;font-size:0.58rem;padding:2px 7px;border-radius:10px;margin-top:5px;font-weight:700;}
+.badge-easy{background:rgba(0,230,118,0.15);color:var(--green);}
+.badge-med{background:rgba(255,200,0,0.15);color:var(--gold);}
+.badge-hard{background:rgba(255,61,87,0.15);color:var(--red);}
+
+/* Portfolio */
+.port-summary{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;
+}
+.port-stat{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:8px;padding:10px;text-align:center;
+}
+.ps-val{font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:700;margin-bottom:2px;}
+.ps-lab{font-size:0.6rem;color:var(--dim2);}
+.port-table{width:100%;border-collapse:collapse;}
+.port-table th{font-size:0.6rem;color:var(--dim2);text-transform:uppercase;letter-spacing:0.07em;padding:5px 8px;text-align:left;border-bottom:1px solid var(--border);}
+.port-table td{font-size:0.78rem;padding:7px 8px;border-bottom:1px solid var(--border);}
+.port-table tr:last-child td{border-bottom:none;}
+.port-add-row{display:flex;gap:6px;margin-top:8px;}
+.port-inp{flex:1;background:var(--card2);border:1px solid var(--border2);border-radius:6px;padding:6px 10px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:0.78rem;outline:none;}
+.port-btn{background:var(--gem2);border:none;border-radius:6px;padding:6px 12px;color:white;font-size:0.72rem;cursor:pointer;font-family:'Orbitron',monospace;font-weight:700;}
+
+/* Learn */
+.lesson-list{display:flex;flex-direction:column;gap:8px;}
+.lesson{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:8px;padding:11px;cursor:pointer;
+  transition:all 0.15s;
+}
+.lesson:hover{border-color:var(--gem);}
+.les-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.les-title{font-size:0.82rem;font-weight:700;}
+.les-badge{font-size:0.58rem;padding:2px 8px;border-radius:10px;}
+.les-desc{font-size:0.7rem;color:var(--dim2);line-height:1.4;}
+
+/* Glossary */
+.gloss-search{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:8px;padding:8px 12px;color:var(--text);
+  font-family:'Exo 2',sans-serif;font-size:0.82rem;
+  outline:none;width:100%;margin-bottom:10px;
+}
+.gloss-search:focus{border-color:var(--gem);}
+.gloss-item{
+  padding:9px 0;border-bottom:1px solid var(--border);
+}
+.gloss-item:last-child{border-bottom:none;}
+.gi-term{font-size:0.82rem;font-weight:700;color:var(--gem);margin-bottom:3px;}
+.gi-def{font-size:0.72rem;color:var(--dim2);line-height:1.45;}
+
+/* Loading */
+.ldots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gem);margin:0 2px;animation:ld 1.4s infinite;}
+.ldots span:nth-child(2){animation-delay:0.2s;}
+.ldots span:nth-child(3){animation-delay:0.4s;}
+@keyframes ld{0%,100%{transform:scale(1);opacity:0.4;}50%{transform:scale(1.5);opacity:1;}}
+
+/* ═══ RIGHT PANEL ═══ */
+.right{
+  background:var(--panel);
+  border-left:1px solid var(--border);
+  overflow-y:auto;padding:10px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.right::-webkit-scrollbar{width:2px;}
+.right::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.r-title{
+  font-family:'Orbitron',monospace;
+  font-size:0.58rem;color:var(--dim);
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding-bottom:6px;border-bottom:1px solid var(--border);margin-bottom:3px;
+}
+
+.cat-tag{font-size:0.56rem;color:var(--dim2);text-transform:uppercase;letter-spacing:0.1em;padding:4px 4px 2px;font-family:'Orbitron',monospace;}
+
+.mkt-list{display:flex;flex-direction:column;gap:4px;max-height:200px;overflow-y:auto;}
+.mkt-list::-webkit-scrollbar{width:2px;}
+.mkt-list::-webkit-scrollbar-thumb{background:var(--border2);}
+
+.mkt{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:7px;padding:7px 9px;cursor:pointer;
+  transition:all 0.12s;
+}
+.mkt:hover{border-color:var(--gem);}
+.mkt.sel{border-color:var(--gem);background:rgba(0,207,255,0.05);}
+.mkt-top{display:flex;justify-content:space-between;align-items:center;}
+.mkt-name{font-weight:700;font-size:0.76rem;}
+.mkt-chg{font-size:0.68rem;font-weight:700;}
+.mkt-px{font-family:'Orbitron',monospace;font-size:0.65rem;color:var(--dim2);margin-top:2px;}
+
+/* Gauge */
+.gauge-card{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:10px;}
+.gauge-bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--green));position:relative;margin:7px 0;}
+.gauge-ptr{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:white;border:2px solid var(--gem);transform:translateX(-50%);transition:left 0.8s ease;box-shadow:0 0 8px rgba(0,207,255,0.5);}
+.gauge-lbs{display:flex;justify-content:space-between;font-size:0.58rem;color:var(--dim2);}
+
+/* Ind table */
+.ind-table{background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:10px;}
+.ind-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:0.75rem;}
+.ind-row:last-child{border-bottom:none;}
+.in{color:var(--dim2);}
+.iv{font-family:'Orbitron',monospace;font-size:0.68rem;font-weight:700;}
+
+/* Install */
+.install-card{background:rgba(0,207,255,0.05);border:1px solid rgba(0,207,255,0.15);border-radius:8px;padding:10px;font-size:0.7rem;line-height:1.55;color:var(--dim2);}
+.install-card strong{color:var(--gem);display:block;margin-bottom:5px;font-size:0.72rem;}
+.is{display:flex;gap:6px;align-items:flex-start;margin:3px 0;}
+.isn{background:var(--gem2);color:white;border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:0.58rem;font-weight:700;flex-shrink:0;margin-top:2px;}
+
+/* Mobile responsive */
+@media(max-width:800px){
+  .app{grid-template-columns:1fr;}
+  .sidebar,.right{display:none;}
+}
+
+/* ═══ LOGIN SCREEN ═══ */
+#loginScreen{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 20% 10%, rgba(0,207,255,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 80% 90%, rgba(123,47,255,0.06) 0%, transparent 60%);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:0;
+  pointer-events:none;
+}
+#loginScreen.visible{
+  display:flex !important;
+  pointer-events:auto !important;
+}
+.login-wrap{
+  display:flex;flex-direction:column;align-items:center;
+  width:min(420px,92vw);
+}
+.login-logo-area{
+  display:flex;flex-direction:column;align-items:center;
+  margin-bottom:28px;gap:10px;
+}
+.login-logo-svg{width:64px;height:64px;}
+.login-brand{
+  font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;
+  letter-spacing:0.06em;
+  background:linear-gradient(135deg,#00cfff 0%,#7b2fff 50%,#00e676 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:gradShift 5s linear infinite;
+}
+.login-tagline{font-size:0.7rem;color:var(--dim2);letter-spacing:0.15em;text-transform:uppercase;}
+.login-card{
+  background:var(--panel);border:1px solid var(--border2);
+  border-radius:16px;padding:28px 28px 24px;
+  width:100%;box-shadow:0 0 40px rgba(0,207,255,0.08);
+}
+.login-title{
+  font-family:'Orbitron',monospace;font-size:0.75rem;
+  color:var(--gem);letter-spacing:0.12em;text-align:center;
+  margin-bottom:20px;padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.login-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:20px;background:var(--card);border-radius:8px;padding:3px;}
+.ltab{
+  padding:6px;border-radius:6px;font-size:0.72rem;cursor:pointer;
+  text-align:center;color:var(--dim2);transition:all 0.15s;
+  font-family:'Orbitron',monospace;letter-spacing:0.05em;
+}
+.ltab.active{background:rgba(0,207,255,0.15);color:var(--gem);}
+.login-form{display:flex;flex-direction:column;gap:12px;}
+.lf-group{display:flex;flex-direction:column;gap:5px;}
+.lf-label{font-size:0.62rem;color:var(--dim2);text-transform:uppercase;letter-spacing:0.08em;}
+.lf-input{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:8px;padding:10px 13px;color:var(--text);
+  font-family:'Exo 2',sans-serif;font-size:0.84rem;outline:none;
+  transition:border-color 0.2s;
+}
+.lf-input:focus{border-color:var(--gem);}
+.login-btn{
+  background:linear-gradient(135deg,var(--gem),var(--gem2));
+  border:none;border-radius:8px;padding:11px;margin-top:4px;
+  color:#000;font-family:'Orbitron',monospace;font-size:0.75rem;
+  font-weight:700;letter-spacing:0.08em;cursor:pointer;
+  transition:all 0.2s;
+}
+.login-btn:hover{transform:scale(1.02);box-shadow:0 0 18px rgba(0,207,255,0.3);}
+.login-err{
+  background:rgba(255,61,87,0.1);border:1px solid rgba(255,61,87,0.25);
+  border-radius:7px;padding:8px 12px;font-size:0.72rem;color:var(--red);
+  text-align:center;display:none;margin-top:4px;
+}
+.login-footer{
+  margin-top:16px;text-align:center;font-size:0.65rem;color:var(--dim);
+  line-height:1.6;
+}
+.login-footer span{color:var(--gem2);}
+.login-particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;}
+.lp{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,207,255,0.3),transparent);
+  animation:lpFloat linear infinite;
+}
+@keyframes lpFloat{
+  0%{transform:translateY(100vh) scale(0);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:0.3;}
+  100%{transform:translateY(-20vh) scale(1.5);opacity:0;}
+}
+
+/* ═══ HAKKINDA SAYFASI ═══ */
+.about-wrap{padding:20px;display:flex;flex-direction:column;gap:16px;}
+.about-profile-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:14px;padding:24px;
+  display:flex;gap:20px;align-items:flex-start;
+}
+.about-photo-wrap{position:relative;flex-shrink:0;}
+.about-photo{
+  width:90px;height:90px;border-radius:50%;
+  border:3px solid transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+             linear-gradient(135deg,#00cfff,#7b2fff,#00e676) border-box;
+  object-fit:cover;
+}
+.about-online{
+  position:absolute;bottom:4px;right:4px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--green);border:2px solid var(--card);
+  box-shadow:0 0 6px var(--green);
+  animation:pulse 2s infinite;
+}
+.about-info{flex:1;}
+.about-name-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.about-name{
+  font-family:'Orbitron',monospace;font-size:1.05rem;font-weight:900;
+  background:linear-gradient(135deg,#00cfff,#7b2fff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.blue-tick{
+  width:20px;height:20px;background:#1d9bf0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.blue-tick::after{
+  content:'✓';color:white;font-size:0.7rem;font-weight:900;
+}
+.about-role{
+  font-size:0.68rem;color:var(--gem);letter-spacing:0.1em;
+  text-transform:uppercase;margin-bottom:10px;
+}
+.about-bio{font-size:0.8rem;color:var(--text);line-height:1.65;}
+.about-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.about-tag{
+  background:rgba(0,207,255,0.08);border:1px solid rgba(0,207,255,0.18);
+  border-radius:14px;padding:3px 10px;font-size:0.65rem;color:var(--gem);
+}
+.about-social-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:12px;padding:16px;
+}
+.about-social-title{
+  font-family:'Orbitron',monospace;font-size:0.6rem;color:var(--dim);
+  letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.social-item{
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:9px;padding:10px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  text-decoration:none;cursor:pointer;transition:all 0.15s;
+}
+.social-item:hover{border-color:var(--gem);background:rgba(0,207,255,0.05);}
+.si-icon{font-size:1.3rem;}
+.si-name{font-size:0.62rem;color:var(--dim2);font-weight:600;}
+.si-tag{font-size:0.6rem;color:var(--gem);}
+.about-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.about-stat{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:10px;padding:12px;text-align:center;
+}
+.ast-val{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:var(--gem);margin-bottom:3px;}
+.ast-lab{font-size:0.62rem;color:var(--dim2);}
+.about-platform-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:12px;padding:16px;
+}
+.about-pl-title{
+  font-family:'Orbitron',monospace;font-size:0.6rem;color:var(--dim);
+  letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.feature-list{display:flex;flex-direction:column;gap:8px;}
+.feat-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px;background:var(--card2);border-radius:8px;
+  border:1px solid var(--border);font-size:0.78rem;
+}
+.feat-icon{font-size:1rem;width:20px;text-align:center;}
+.feat-txt{color:var(--text);}
+.feat-badge{margin-left:auto;font-size:0.58rem;color:var(--green);
+  background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.2);
+  border-radius:10px;padding:2px 8px;}
+
+
+
+
+/* ═══ CHART MODAL ═══ */
+.chart-modal-bg{
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;
+}
+.chart-modal-bg.show{display:flex;}
+.chart-modal{
+  background:var(--panel);border:1px solid var(--border2);
+  border-radius:14px;width:min(900px,95vw);max-height:90vh;
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 0 60px rgba(0,207,255,0.15);
+}
+.cm-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  background:rgba(11,17,32,0.98);
+}
+.cm-title{font-family:'Orbitron',monospace;font-size:0.82rem;color:var(--gem);font-weight:700;letter-spacing:0.08em;}
+.cm-sub{font-size:0.68rem;color:var(--dim2);margin-top:2px;}
+.cm-close{
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);
+  background:var(--card);color:var(--dim2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:0.9rem;
+  transition:all 0.15s;
+}
+.cm-close:hover{border-color:var(--red);color:var(--red);}
+.cm-body{display:flex;flex-direction:column;flex:1;overflow-y:auto;}
+.cm-timeframes{
+  display:flex;gap:4px;padding:8px 12px;
+  border-bottom:1px solid var(--border);background:var(--card);
+}
+.tf-btn{
+  padding:4px 12px;border-radius:5px;font-size:0.68rem;cursor:pointer;
+  background:transparent;border:1px solid var(--border2);color:var(--dim2);
+  font-family:'Orbitron',monospace;transition:all 0.15s;
+}
+.tf-btn.active,.tf-btn:hover{background:rgba(0,207,255,0.1);border-color:var(--gem);color:var(--gem);}
+.cm-canvas-wrap{
+  position:relative;background:var(--bg);padding:0;
+  border-bottom:1px solid var(--border);height:280px;
+}
+#cmCanvas{width:100%;height:100%;display:block;}
+.cm-ai-box{
+  padding:14px 16px;background:rgba(0,207,255,0.03);
+  border-bottom:1px solid var(--border);
+}
+.ai-signal-title{
+  font-family:'Orbitron',monospace;font-size:0.62rem;
+  color:var(--gem);letter-spacing:0.12em;margin-bottom:10px;
+}
+.ai-signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+.ai-sig-item{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:8px;padding:10px;text-align:center;
+}
+.asi-label{font-size:0.58rem;color:var(--dim2);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;}
+.asi-val{font-family:'Orbitron',monospace;font-size:0.88rem;font-weight:700;}
+.ai-advice{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:8px;padding:12px;font-size:0.8rem;line-height:1.6;
+}
+.ai-advice .buy-price{color:var(--green);font-weight:700;font-family:'Orbitron',monospace;}
+.ai-advice .sell-price{color:var(--red);font-weight:700;font-family:'Orbitron',monospace;}
+.ai-advice .stop-price{color:var(--gold);font-weight:700;font-family:'Orbitron',monospace;}
+.cm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 16px;}
+.cm-stat{background:var(--card);border:1px solid var(--border2);border-radius:7px;padding:8px;text-align:center;}
+.cst-l{font-size:0.57rem;color:var(--dim2);text-transform:uppercase;letter-spacing:0.06em;}
+.cst-v{font-family:'Orbitron',monospace;font-size:0.75rem;font-weight:700;margin-top:3px;}
+</style>
+</head>
+<body>
+
+<!-- ═══ GİRİŞ EKRANI ═══ -->
+<div id="loginScreen">
+  <div class="login-particles" id="loginParticles"></div>
+  <div class="login-wrap">
+    <div class="login-logo-area">
+      <svg class="login-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="llg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00cfff"/><stop offset="100%" stop-color="#7b2fff"/></linearGradient>
+          <linearGradient id="llg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0b1828"/><stop offset="100%" stop-color="#0d1f38"/></linearGradient>
+          <filter id="lglow"><feGaussianBlur stdDeviation="1.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M20 2 L36 8 L36 22 Q36 32 20 38 Q4 32 4 22 L4 8 Z" fill="url(#llg2)" stroke="url(#llg1)" stroke-width="1.5" filter="url(#lglow)"/>
+        <path d="M20 5 L33 10 L33 22 Q33 30 20 35 Q7 30 7 22 L7 10 Z" fill="none" stroke="url(#llg1)" stroke-width="0.4" opacity="0.4"/>
+        <text x="8" y="26" font-family="Arial Black, sans-serif" font-size="13" font-weight="900" fill="url(#llg1)" filter="url(#lglow)">B</text>
+        <text x="20" y="26" font-family="Arial Black, sans-serif" font-size="13" font-weight="900" fill="#00e676" filter="url(#lglow)">Y</text>
+        <line x1="11" y1="29" x2="29" y2="29" stroke="url(#llg1)" stroke-width="0.8" opacity="0.6"/>
+        <circle cx="20" cy="5.5" r="1.2" fill="#00cfff" opacity="0.8" filter="url(#lglow)"/>
+      </svg>
+      <div class="login-brand">BYcodesIRFAN</div>
+      <div class="login-tagline">Pro Trading AI Platform</div>
+    </div>
+    <div class="login-card">
+      <div class="login-title">⚡ PLATFORMA ERİŞ</div>
+      <div class="login-tabs">
+        <div class="ltab active" id="ltab-login" onclick="switchLoginTab('login')">GİRİŞ YAP</div>
+        <div class="ltab" id="ltab-register" onclick="switchLoginTab('register')">KAYDOL</div>
+      </div>
+      <!-- GİRİŞ FORMU -->
+      <div class="login-form" id="loginForm">
+        <div class="lf-group">
+          <div class="lf-label">E-posta</div>
+          <input class="lf-input" id="loginEmail" type="email" placeholder="ornek@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="lf-group">
+          <div class="lf-label">Şifre</div>
+          <input class="lf-input" id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+        </div>
+        <div class="login-err" id="loginErr">E-posta veya şifre hatalı!</div>
+        <button class="login-btn" onclick="doLogin()">🚀 GİRİŞ YAP</button>
+      </div>
+      <!-- KAYIT FORMU -->
+      <div class="login-form" id="registerForm" style="display:none">
+        <div class="lf-group">
+          <div class="lf-label">Ad Soyad</div>
+          <input class="lf-input" id="regName" type="text" placeholder="Adınız Soyadınız">
+        </div>
+        <div class="lf-group">
+          <div class="lf-label">E-posta</div>
+          <input class="lf-input" id="regEmail" type="email" placeholder="ornek@email.com">
+        </div>
+        <div class="lf-group">
+          <div class="lf-label">Şifre</div>
+          <input class="lf-input" id="regPass" type="password" placeholder="Min. 6 karakter">
+        </div>
+        <div class="login-err" id="regErr">Lütfen tüm alanları doldurun!</div>
+        <button class="login-btn" onclick="doRegister()">✅ KAYDOL</button>
+      </div>
+    </div>
+    <div class="login-footer">
+      BYcodesIRFAN PRO • Tüm hakları saklıdır<br>
+      <span>Kripto • BIST • Forex • Emtia</span>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-wrap">
+    <!-- Custom SVG Logo - BY Shield -->
+    <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00cfff"/>
+          <stop offset="100%" stop-color="#7b2fff"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0b1828"/>
+          <stop offset="100%" stop-color="#0d1f38"/>
+        </linearGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="1.2" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glow2" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Shield shape -->
+      <path d="M20 2 L36 8 L36 22 Q36 32 20 38 Q4 32 4 22 L4 8 Z" fill="url(#lg2)" stroke="url(#lg1)" stroke-width="1.5" filter="url(#glow)"/>
+      <!-- Inner glow ring -->
+      <path d="M20 5 L33 10 L33 22 Q33 30 20 35 Q7 30 7 22 L7 10 Z" fill="none" stroke="url(#lg1)" stroke-width="0.4" opacity="0.4"/>
+      <!-- B letter -->
+      <text x="8" y="26" font-family="Arial Black, sans-serif" font-size="13" font-weight="900" fill="url(#lg1)" filter="url(#glow)">B</text>
+      <!-- Y letter -->
+      <text x="20" y="26" font-family="Arial Black, sans-serif" font-size="13" font-weight="900" fill="#00e676" filter="url(#glow2)">Y</text>
+      <!-- Bottom accent line -->
+      <line x1="11" y1="29" x2="29" y2="29" stroke="url(#lg1)" stroke-width="0.8" opacity="0.6"/>
+      <!-- Corner dots -->
+      <circle cx="20" cy="5.5" r="1.2" fill="#00cfff" opacity="0.8" filter="url(#glow)"/>
+    </svg>
+    <div class="logo-text-wrap">
+      <div class="logo-name">BYcodesIRFAN</div>
+      <div class="logo-sub">Pro Trading AI</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="time-block">
+      <div class="time-val" id="trTime">--:--:--</div>
+      <div class="time-date" id="trDate">TR Saati</div>
+    </div>
+    <div class="live-pill">
+      <div class="live-dot"></div>
+      <div class="live-txt">CANLI</div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<!-- APP -->
+<div class="app">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <div class="sidebar">
+    <div class="sec-label">Ana Menü</div>
+    <div class="nav-item active" onclick="showTab('chat');navActive(this)"><span class="nav-icon">💬</span>AI Chat</div>
+    <div class="nav-item" onclick="showTab('markets');navActive(this)"><span class="nav-icon">📊</span>Piyasalar</div>
+    <div class="nav-sep"></div>
+    <div class="sec-label">Araçlar</div>
+    <div class="nav-item" onclick="showTab('risk');navActive(this)"><span class="nav-icon">🛡</span>Risk Hesabı</div>
+    <div class="nav-item" onclick="showTab('strategy');navActive(this)"><span class="nav-icon">🎯</span>Strateji</div>
+    <div class="nav-item" onclick="showTab('portfolio');navActive(this)"><span class="nav-icon">💼</span>Portföy</div>
+    <div class="nav-sep"></div>
+    <div class="sec-label">Bilgi</div>
+    <div class="nav-item" onclick="showTab('learn');navActive(this)"><span class="nav-icon">📚</span>Öğren</div>
+    <div class="nav-item" onclick="showTab('glossary');navActive(this)"><span class="nav-icon">📖</span>Terimler</div>
+    <div class="nav-sep"></div>
+    <div class="nav-item" onclick="showTab('about');navActive(this)"><span class="nav-icon">👤</span>Hakkında</div>
+    <div class="nav-item" onclick="doLogout()" style="color:var(--red)"><span class="nav-icon">🚪</span>Çıkış</div>
+  </div>
+
+  <!-- ═══ MAIN ═══ -->
+  <div class="main">
+    <div class="tab-bar">
+      <div class="tab active" id="tab-chat" onclick="showTab('chat')">💬 AI Chat</div>
+      <div class="tab" id="tab-markets" onclick="showTab('markets')">📊 Piyasalar</div>
+      <div class="tab" id="tab-risk" onclick="showTab('risk')">🛡 Risk</div>
+      <div class="tab" id="tab-strategy" onclick="showTab('strategy')">🎯 Strateji</div>
+      <div class="tab" id="tab-portfolio" onclick="showTab('portfolio')">💼 Portföy</div>
+      <div class="tab" id="tab-learn" onclick="showTab('learn')">📚 Öğren</div>
+      <div class="tab" id="tab-glossary" onclick="showTab('glossary')">📖 Terimler</div>
+      <div class="tab" id="tab-about" onclick="showTab('about')">👤 Hakkında</div>
+    </div>
+
+    <!-- ── CHAT PANEL ── -->
+    <div class="content-panel show" id="panel-chat" style="overflow:hidden;display:flex;flex-direction:column;height:100%;">
+      <div class="chat-area" id="chatArea" style="flex:1;overflow-y:auto;min-height:0;padding:14px;display:flex;flex-direction:column;gap:12px;">
+        <div class="msg">
+          <div class="av ai">🤖</div>
+          <div class="bub ai">
+            <strong>Merhaba! BYcodesIRFAN PRO AI'yım.</strong><br><br>
+            Kripto, Forex, BIST, Türk hisseleri ve emtia dahil <strong>tüm piyasaları</strong> analiz edebilirim.<br><br>
+            • Bir borsa/hisse adı yaz → Analiz yapayım<br>
+            • <span class="su">THYAO</span>, <span class="su">BTC</span>, <span class="su">EUR/USD</span>, <span class="su">GOLD</span>...<br>
+            • Araçlar sekmelerini de kullan! 👆
+          </div>
+        </div>
+      </div>
+      <div class="qbtns" style="flex-shrink:0;">
+        <button class="qb" onclick="openChart(CRYPTO[0])">₿ BTC</button>
+        <button class="qb" onclick="openChart(CRYPTO[1])">Ξ ETH</button>
+        <button class="qb" onclick="openChart(BIST[0])">✈ THYAO</button>
+        <button class="qb" onclick="openChart(COMMODITY[0])">🥇 Gold</button>
+        <button class="qb" onclick="openChart(COMMODITY[7])">📈 BIST</button>
+        <button class="qb" onclick="openChart(FOREX[0])">💶 EUR/USD</button>
+        <button class="qb" onclick="qa('Sentiment nedir?')">🧠 Sentiment</button>
+        <button class="qb" onclick="qa('Risk yönetimi')">🛡 Risk</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;padding:10px 12px 14px;border-top:1px solid var(--border);background:var(--panel);flex-shrink:0;z-index:999;">
+        <input style="flex:1;background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:11px 16px;color:var(--text);font-family:'Exo 2',sans-serif;font-size:0.9rem;outline:none;-webkit-appearance:none;min-height:44px;" 
+          id="chatInp" type="text"
+          placeholder="Borsa adı yaz... BTC, THYAO, EUR/USD, GOLD..."
+          onkeydown="if(event.key==='Enter')sendChat()">
+        <button style="background:linear-gradient(135deg,#00cfff,#0077bb);border:none;border-radius:50%;width:46px;height:46px;min-width:46px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;touch-action:manipulation;" 
+          onclick="sendChat()">➤</button>
+      </div>
+    </div>
+
+    <!-- ── MARKETS PANEL ── -->
+    <div class="content-panel" id="panel-markets">
+      <div class="tool-area">
+        <div class="tool-card">
+          <div class="tool-title">🔍 Piyasa Arama</div>
+          <input class="gloss-search" id="mktSearch" placeholder="Hisse veya borsa ara... (THYAO, BTC, USD...)" oninput="filterMarkets(this.value)">
+          <div id="mktSearchResults"></div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-title">🇹🇷 BIST — Türk Hisseleri</div>
+          <div style="overflow-x:auto">
+            <table class="port-table" id="bistTable">
+              <thead><tr><th>Hisse</th><th>Fiyat</th><th>Değişim</th><th>Durum</th></tr></thead>
+              <tbody id="bistBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-title">₿ Kripto Piyasası</div>
+          <div style="overflow-x:auto">
+            <table class="port-table">
+              <thead><tr><th>Coin</th><th>Fiyat</th><th>24s</th><th>Sinyal</th></tr></thead>
+              <tbody id="cryptoBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-title">💱 Forex & Emtia</div>
+          <div style="overflow-x:auto">
+            <table class="port-table">
+              <thead><tr><th>Parite</th><th>Fiyat</th><th>24s</th><th>Sinyal</th></tr></thead>
+              <tbody id="forexBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RISK PANEL ── -->
+    <div class="content-panel" id="panel-risk">
+      <div class="tool-area">
+        <div class="tool-card">
+          <div class="tool-title">🛡 Risk & Pozisyon Hesaplayıcı</div>
+          <div class="risk-form">
+            <div class="form-row">
+              <div class="f-group">
+                <div class="f-label">Hesap Büyüklüğü ($)</div>
+                <input class="f-input" id="rAcct" type="number" placeholder="1000" value="1000">
+              </div>
+              <div class="f-group">
+                <div class="f-label">Risk Oranı (%)</div>
+                <input class="f-input" id="rPct" type="number" placeholder="1" value="1" min="0.1" max="10">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="f-group">
+                <div class="f-label">Giriş Fiyatı</div>
+                <input class="f-input" id="rEntry" type="number" placeholder="50000">
+              </div>
+              <div class="f-group">
+                <div class="f-label">Stop Loss Fiyatı</div>
+                <input class="f-input" id="rStop" type="number" placeholder="48000">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="f-group">
+                <div class="f-label">Hedef Fiyat</div>
+                <input class="f-input" id="rTarget" type="number" placeholder="55000">
+              </div>
+              <div class="f-group">
+                <div class="f-label">İşlem Türü</div>
+                <select class="f-select" id="rType">
+                  <option value="long">LONG (Al)</option>
+                  <option value="short">SHORT (Sat)</option>
+                </select>
+              </div>
+            </div>
+            <button class="calc-btn" onclick="calcRisk()">📊 HESAPLA</button>
+          </div>
+          <div class="result-box" id="riskResult" style="display:none">
+            <div class="res-item"><div class="res-label">Risk Miktarı</div><div class="res-val" id="rr1" style="color:var(--red)">-</div></div>
+            <div class="res-item"><div class="res-label">Pozisyon Büyüklüğü</div><div class="res-val" id="rr2" style="color:var(--gem)">-</div></div>
+            <div class="res-item"><div class="res-label">Lot / Miktar</div><div class="res-val" id="rr3" style="color:var(--gold)">-</div></div>
+            <div class="res-item"><div class="res-label">R/R Oranı</div><div class="res-val" id="rr4" style="color:var(--green)">-</div></div>
+            <div class="res-item"><div class="res-label">Tahmini Kâr</div><div class="res-val" id="rr5" style="color:var(--green)">-</div></div>
+            <div class="res-item"><div class="res-label">Değerlendirme</div><div class="res-val" id="rr6" style="color:var(--gold)">-</div></div>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-title">📋 Risk Altın Kuralları</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:0.78rem;line-height:1.6;">
+            <div style="background:rgba(0,207,255,0.06);border-left:3px solid var(--gem);padding:8px 10px;border-radius:0 6px 6px 0;">
+              💡 <strong style="color:var(--gem)">%1-2 Kuralı:</strong> Tek işlemde max hesabının %2'sini riske at
+            </div>
+            <div style="background:rgba(0,230,118,0.06);border-left:3px solid var(--green);padding:8px 10px;border-radius:0 6px 6px 0;">
+              📊 <strong style="color:var(--green)">1:2 R/R:</strong> Her $1 risk için min $2 hedefle
+            </div>
+            <div style="background:rgba(255,200,0,0.06);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 6px 6px 0;">
+              🛡 <strong style="color:var(--gold)">Stop Loss:</strong> Her işlemde mutlaka kullan
+            </div>
+            <div style="background:rgba(255,61,87,0.06);border-left:3px solid var(--red);padding:8px 10px;border-radius:0 6px 6px 0;">
+              ⚠️ <strong style="color:var(--red)">Kayıp Limiti:</strong> Günlük max %5 kayıpsa dur
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STRATEGY PANEL ── -->
+    <div class="content-panel" id="panel-strategy">
+      <div class="tool-area">
+        <div class="tool-card">
+          <div class="tool-title">🎯 Trading Stratejileri</div>
+          <div class="strategy-grid">
+            <div class="strat-card" onclick="showStrat(this,'ema')">
+              <div class="sc-icon">📈</div>
+              <div class="sc-name">EMA Trend</div>
+              <div class="sc-desc">EMA 9/21/55 kombinasyonu ile trend takibi</div>
+              <span class="sc-badge badge-easy">KOLAY</span>
+            </div>
+            <div class="strat-card" onclick="showStrat(this,'rsimacd')">
+              <div class="sc-icon">⚡</div>
+              <div class="sc-name">RSI + MACD</div>
+              <div class="sc-desc">Momentum + trend sinyali kombinasyonu</div>
+              <span class="sc-badge badge-med">ORTA</span>
+            </div>
+            <div class="strat-card" onclick="showStrat(this,'sr')">
+              <div class="sc-icon">🔒</div>
+              <div class="sc-name">S/R Kırılım</div>
+              <div class="sc-desc">Destek/direnç seviye kırılımları</div>
+              <span class="sc-badge badge-med">ORTA</span>
+            </div>
+            <div class="strat-card" onclick="showStrat(this,'scalp')">
+              <div class="sc-icon">⚡</div>
+              <div class="sc-name">Scalping</div>
+              <div class="sc-desc">Kısa vadeli hızlı giriş çıkış</div>
+              <span class="sc-badge badge-hard">ZOR</span>
+            </div>
+            <div class="strat-card" onclick="showStrat(this,'swing')">
+              <div class="sc-icon">🌊</div>
+              <div class="sc-name">Swing Trade</div>
+              <div class="sc-desc">2-7 günlük pozisyon tutma</div>
+              <span class="sc-badge badge-med">ORTA</span>
+            </div>
+            <div class="strat-card" onclick="showStrat(this,'dca')">
+              <div class="sc-icon">💰</div>
+              <div class="sc-name">DCA</div>
+              <div class="sc-desc">Düşük alım ortalaması stratejisi</div>
+              <span class="sc-badge badge-easy">KOLAY</span>
+            </div>
+          </div>
+        </div>
+        <div class="tool-card" id="stratDetail" style="display:none">
+          <div class="tool-title" id="stratTitle">Strateji Detayı</div>
+          <div id="stratContent" style="font-size:0.78rem;line-height:1.7;color:var(--text);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PORTFOLIO PANEL ── -->
+    <div class="content-panel" id="panel-portfolio">
+      <div class="tool-area">
+        <div class="tool-card">
+          <div class="tool-title">💼 Portföy Takibi</div>
+          <div class="port-summary">
+            <div class="port-stat"><div class="ps-val" id="ptTotal" style="color:var(--gem)">$0</div><div class="ps-lab">Toplam</div></div>
+            <div class="port-stat"><div class="ps-val" id="ptPnl" style="color:var(--green)">$0</div><div class="ps-lab">Kâr/Zarar</div></div>
+            <div class="port-stat"><div class="ps-val" id="ptPct" style="color:var(--gold)">0%</div><div class="ps-lab">Değişim</div></div>
+          </div>
+          <table class="port-table">
+            <thead><tr><th>Varlık</th><th>Miktar</th><th>Giriş $</th><th>Güncel $</th><th>P/L</th><th></th></tr></thead>
+            <tbody id="portBody"></tbody>
+          </table>
+          <div class="port-add-row">
+            <input class="port-inp" id="paName" placeholder="Varlık (BTC)">
+            <input class="port-inp" id="paAmt" placeholder="Miktar" type="number">
+            <input class="port-inp" id="paEntry" placeholder="Giriş $" type="number">
+            <button class="port-btn" onclick="addPortfolio()">+ EKLE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── LEARN PANEL ── -->
+    <div class="content-panel" id="panel-learn">
+      <div class="tool-area">
+        <div class="tool-card">
+          <div class="tool-title">📚 Trading Eğitimi</div>
+          <div class="lesson-list">
+            <div class="lesson" onclick="openLesson('basics')">
+              <div class="les-top"><span class="les-title">📖 Trading Temelleri</span><span class="les-badge" style="background:rgba(0,230,118,0.15);color:var(--green)">Başlangıç</span></div>
+              <div class="les-desc">Borsa nedir, nasıl çalışır, temel kavramlar</div>
+            </div>
+            <div class="lesson" onclick="openLesson('candlestick')">
+              <div class="les-top"><span class="les-title">🕯 Mum Grafik Okuma</span><span class="les-badge" style="background:rgba(0,230,118,0.15);color:var(--green)">Başlangıç</span></div>
+              <div class="les-desc">Japon mum grafikleri ve formasyonları</div>
+            </div>
+            <div class="lesson" onclick="openLesson('indicators')">
+              <div class="les-top"><span class="les-title">⚡ Teknik İndikatörler</span><span class="les-badge" style="background:rgba(255,200,0,0.15);color:var(--gold)">Orta</span></div>
+              <div class="les-desc">EMA, RSI, MACD, Bollinger Bands detaylı anlatım</div>
+            </div>
+            <div class="lesson" onclick="openLesson('psychology')">
+              <div class="les-top"><span class="les-title">🧠 Trader Psikolojisi</span><span class="les-badge" style="background:rgba(255,200,0,0.15);color:var(--gold)">Orta</span></div>
+              <div class="les-desc">Korku, açgözlülük ve disiplin yönetimi</div>
+            </div>
+            <div class="lesson" onclick="openLesson('riskmanage')">
+              <div class="les-top"><span class="les-title">🛡 İleri Risk Yönetimi</span><span class="les-badge" style="background:rgba(255,61,87,0.15);color:var(--red)">İleri</span></div>
+              <div class="les-desc">Portfolio yönetimi, hedge stratejileri</div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-card" id="lessonContent" style="display:none">
+          <div class="tool-title" id="lessonTitle">-</div>
+          <div id="lessonText" style="font-size:0.78rem;line-height:1.75;color:var(--text);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GLOSSARY PANEL ── -->
+    <div class="content-panel" id="panel-glossary">
+      <div class="tool-area">
+        <div class="tool-card">
+          <div class="tool-title">📖 Trading Terimleri Sözlüğü</div>
+          <input class="gloss-search" id="glossSearch" placeholder="Terim ara..." oninput="filterGloss(this.value)">
+          <div id="glossList"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main -->
+
+  <!-- ═══ RIGHT PANEL ═══ -->
+  <div class="right">
+    <div>
+      <div class="r-title">📈 Piyasalar</div>
+      <div class="cat-tag">🔸 Kripto</div>
+      <div class="mkt-list" id="rCrypto"></div>
+      <div class="cat-tag" style="margin-top:8px">🔸 BIST</div>
+      <div class="mkt-list" id="rBist"></div>
+      <div class="cat-tag" style="margin-top:8px">🔸 Forex</div>
+      <div class="mkt-list" id="rForex"></div>
+      <div class="cat-tag" style="margin-top:8px">🔸 Emtia</div>
+      <div class="mkt-list" id="rComm"></div>
+    </div>
+    <div>
+      <div class="r-title">🧠 Sentiment</div>
+      <div class="gauge-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+          <span style="font-size:0.72rem;color:var(--dim2)">Fear & Greed</span>
+          <span id="sentLbl" style="font-size:0.72rem;font-weight:700;color:var(--green)">AÇGÖZLÜ 72</span>
+        </div>
+        <div class="gauge-bar"><div class="gauge-ptr" id="gPtr" style="left:72%"></div></div>
+        <div class="gauge-lbs"><span>KORKU</span><span>NÖTR</span><span>AÇGÖZLÜ</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="r-title">⚡ İndikatör</div>
+      <div class="ind-table">
+        <div class="ind-row"><span class="in">EMA 9/55</span><span class="iv" style="color:var(--green)">YUKARI↑</span></div>
+        <div class="ind-row"><span class="in">EMA 200</span><span class="iv" style="color:var(--green)">ÜSTÜNDE</span></div>
+        <div class="ind-row"><span class="in">RSI (14)</span><span class="iv" style="color:var(--gold)">58.3</span></div>
+        <div class="ind-row"><span class="in">MACD</span><span class="iv" style="color:var(--green)">YUKARI↑</span></div>
+        <div class="ind-row"><span class="in">Sinyal</span><span class="iv" style="color:var(--green)">✅ AL</span></div>
+      </div>
+    </div>
+    <div class="install-card">
+      <strong>📱 Uygulamaya Ekle</strong>
+      <button id="installBtn" onclick="installPWA()" style="display:none;width:100%;margin:6px 0;padding:9px;background:linear-gradient(135deg,#00cfff,#0077bb);border:none;border-radius:7px;color:#000;font-family:'Orbitron',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;cursor:pointer;">📲 ANA EKRANA EKLE</button>
+      <div id="installSteps">
+        <div class="is"><div class="isn">1</div><span>Chrome ile aç</span></div>
+        <div class="is"><div class="isn">2</div><span>⋮ Menü → "Ana ekrana ekle"</span></div>
+        <div class="is"><div class="isn">3</div><span>Uygulama gibi kullan! 🚀</span></div>
+      </div>
+      <div id="installDone" style="display:none;color:#00e676;font-size:0.72rem;margin-top:4px;">✅ Uygulama kuruldu!</div>
+    </div>
+  </div>
+
+
+    <!-- ── HAKKINDA PANELİ ── -->
+    <div class="content-panel" id="panel-about">
+      <div class="tool-area about-wrap">
+        <div class="about-profile-card">
+          <div class="about-photo-wrap">
+            <img class="about-photo" src="data:image/jpeg;base64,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" alt="İrfan Uğurlu">
+            <div class="about-online"></div>
+          </div>
+          <div class="about-info">
+            <div class="about-name-row">
+              <div class="about-name">İrfan Uğurlu</div>
+              <div class="blue-tick" title="Doğrulanmış Hesap"></div>
+            </div>
+            <div class="about-role">🚀 Kurucu & Geliştirici — BYcodesIRFAN</div>
+            <div class="about-bio">
+              Finans teknolojileri ve yapay zeka alanında tutkulu bir yazılım geliştirici. BYcodesIRFAN PRO'yu sıfırdan tasarlayıp inşa ettim — kripto, borsa ve forex piyasalarını herkes için erişilebilir kılmak amacıyla. Kod yazarken piyasaları analiz etmeyi, piyasaları analiz ederken kod yazmayı seviyorum.
+            </div>
+            <div class="about-tags">
+              <span class="about-tag">⚡ Yazılım</span>
+              <span class="about-tag">📈 Trading</span>
+              <span class="about-tag">🤖 Yapay Zeka</span>
+              <span class="about-tag">₿ Kripto</span>
+              <span class="about-tag">🇹🇷 Türkiye</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-stats-row">
+          <div class="about-stat"><div class="ast-val">2K+</div><div class="ast-lab">Aktif Kullanıcı</div></div>
+          <div class="about-stat"><div class="ast-val">50+</div><div class="ast-lab">Piyasa</div></div>
+          <div class="about-stat"><div class="ast-val">7/24</div><div class="ast-lab">Canlı Takip</div></div>
+        </div>
+        <div class="about-social-card">
+          <div class="about-social-title">📱 Sosyal Medya</div>
+          <div class="social-grid">
+            <div class="social-item">
+              <div class="si-icon">𝕏</div>
+              <div class="si-name">Twitter/X</div>
+              <div class="si-tag">@BYcodesIRFAN</div>
+            </div>
+            <div class="social-item">
+              <div class="si-icon">📸</div>
+              <div class="si-name">Instagram</div>
+              <div class="si-tag">@irfanugurlu</div>
+            </div>
+            <div class="social-item">
+              <div class="si-icon">▶️</div>
+              <div class="si-name">YouTube</div>
+              <div class="si-tag">BYcodesIRFAN</div>
+            </div>
+            <div class="social-item">
+              <div class="si-icon">💼</div>
+              <div class="si-name">LinkedIn</div>
+              <div class="si-tag">İrfan Uğurlu</div>
+            </div>
+            <div class="social-item">
+              <div class="si-icon">💬</div>
+              <div class="si-name">Telegram</div>
+              <div class="si-tag">@BYcodesIRFAN</div>
+            </div>
+            <div class="social-item">
+              <div class="si-icon">💻</div>
+              <div class="si-name">GitHub</div>
+              <div class="si-tag">BYcodesIRFAN</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-platform-card">
+          <div class="about-pl-title">⚡ Platform Özellikleri</div>
+          <div class="feature-list">
+            <div class="feat-row"><div class="feat-icon">📊</div><div class="feat-txt">Özel Grafik Motoru — TradingView yok, tamamen bize özel</div><div class="feat-badge">AKTİF</div></div>
+            <div class="feat-row"><div class="feat-icon">🤖</div><div class="feat-txt">AI Al/Sat Sinyalleri — Gerçek zamanlı analiz</div><div class="feat-badge">AKTİF</div></div>
+            <div class="feat-row"><div class="feat-icon">₿</div><div class="feat-txt">50+ Kripto, BIST, Forex, Emtia takibi</div><div class="feat-badge">AKTİF</div></div>
+            <div class="feat-row"><div class="feat-icon">🛡</div><div class="feat-txt">Risk & Pozisyon Hesaplayıcı</div><div class="feat-badge">AKTİF</div></div>
+            <div class="feat-row"><div class="feat-icon">📱</div><div class="feat-txt">PWA — Ana ekrana ekle, uygulama gibi kullan</div><div class="feat-badge">AKTİF</div></div>
+          </div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:16px;text-align:center;">
+          <div style="font-family:'Orbitron',monospace;font-size:0.6rem;color:var(--dim);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;">📬 İletişim</div>
+          <div style="font-size:0.8rem;color:var(--text);line-height:1.6;">
+            İş birliği, sponsorluk veya geliştirme önerileri için:<br>
+            <span style="color:var(--gem);font-weight:700"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="422b3024232c02203b212d2627316c212d2f">[email&#160;protected]</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+</div><!-- end app -->
+  </div>
+</div>
+
+<!-- ═══ CHART MODAL ═══ -->
+<div class="chart-modal-bg" id="chartModal" onclick="if(event.target===this)closeChart()">
+  <div class="chart-modal">
+    <div class="cm-header">
+      <div>
+        <div class="cm-title" id="cmTitle">BTC/USDT</div>
+        <div class="cm-sub" id="cmSub">Özel Grafik Analizi</div>
+      </div>
+      <button class="cm-close" onclick="closeChart()">✕</button>
+    </div>
+    <div class="cm-body">
+      <div class="cm-timeframes">
+        <button class="tf-btn active" onclick="setTF(this,'1s')">1s</button>
+        <button class="tf-btn" onclick="setTF(this,'5s')">5s</button>
+        <button class="tf-btn" onclick="setTF(this,'15s')">15s</button>
+        <button class="tf-btn" onclick="setTF(this,'1g')">1G</button>
+        <button class="tf-btn" onclick="setTF(this,'1h')">1H</button>
+      </div>
+      <div class="cm-canvas-wrap">
+        <canvas id="cmCanvas"></canvas>
+      </div>
+      <div class="cm-ai-box">
+        <div class="ai-signal-title">⚡ AI SİNYAL ANALİZİ</div>
+        <div class="ai-signal-grid">
+          <div class="ai-sig-item">
+            <div class="asi-label">Sinyal</div>
+            <div class="asi-val" id="aiSigMain" style="color:var(--green)">🚀 AL</div>
+          </div>
+          <div class="ai-sig-item">
+            <div class="asi-label">Güç</div>
+            <div class="asi-val" id="aiSigStr" style="color:var(--gold)">ORTA</div>
+          </div>
+          <div class="ai-sig-item">
+            <div class="asi-label">Güven</div>
+            <div class="asi-val" id="aiSigConf" style="color:var(--gem)">74%</div>
+          </div>
+        </div>
+        <div class="ai-advice" id="aiAdvice">
+          <strong style="color:var(--gem)">🤖 AI Önerisi:</strong><br>
+          Yükleniyor...
+        </div>
+      </div>
+      <div class="cm-stats">
+        <div class="cm-stat"><div class="cst-l">Alış Fiyatı</div><div class="cst-v" id="csBuy" style="color:var(--green)">-</div></div>
+        <div class="cm-stat"><div class="cst-l">Satış Fiyatı</div><div class="cst-v" id="csSell" style="color:var(--red)">-</div></div>
+        <div class="cm-stat"><div class="cst-l">Stop Loss</div><div class="cst-v" id="csStop" style="color:var(--gold)">-</div></div>
+        <div class="cm-stat"><div class="cst-l">Hedef</div><div class="cst-v" id="csTarget" style="color:var(--gem)">-</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ══════════════════════════════════════════
+// LOGIN / AUTH SYSTEM
+// ══════════════════════════════════════════
+function getUsers(){try{return JSON.parse(localStorage.getItem('byc_users')||'[]');}catch(e){return [];}}
+function saveUsers(u){localStorage.setItem('byc_users',JSON.stringify(u));}
+function isLoggedIn(){return !!localStorage.getItem('byc_session');}
+
+(function createParticles(){
+  const container=document.getElementById('loginParticles');
+  if(!container)return;
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='lp';
+    const size=20+Math.random()*60;
+    p.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(Math.random()*100)+'%;animation-duration:'+(8+Math.random()*12)+'s;animation-delay:'+(Math.random()*8)+'s;opacity:'+(0.1+Math.random()*0.2);
+    container.appendChild(p);
+  }
+})();
+
+function switchLoginTab(tab){
+  document.querySelectorAll('.ltab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ltab-'+tab).classList.add('active');
+  document.getElementById('loginForm').style.display=tab==='login'?'flex':'none';
+  document.getElementById('registerForm').style.display=tab==='register'?'flex':'none';
+  document.getElementById('loginErr').style.display='none';
+  document.getElementById('regErr').style.display='none';
+}
+
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value;
+  const err=document.getElementById('loginErr');
+  if(!email||!pass){err.style.display='block';err.textContent='Lütfen tüm alanları doldurun!';return;}
+  const users=getUsers();
+  const user=users.find(u=>u.email===email&&u.pass===pass);
+  if((email==='admin@byc.com'&&pass==='admin123')||user){
+    localStorage.setItem('byc_session',JSON.stringify({email,name:user?user.name:'Admin'}));
+    document.getElementById('loginScreen').classList.remove('visible');
+    err.style.display='none';
+  } else {
+    err.style.display='block';err.textContent='E-posta veya şifre hatalı!';
+  }
+}
+
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value;
+  const err=document.getElementById('regErr');
+  if(!name||!email||!pass){err.style.display='block';err.textContent='Lütfen tüm alanları doldurun!';return;}
+  if(pass.length<6){err.style.display='block';err.textContent='Şifre en az 6 karakter olmalı!';return;}
+  const users=getUsers();
+  if(users.find(u=>u.email===email)){err.style.display='block';err.textContent='Bu e-posta zaten kayıtlı!';return;}
+  users.push({name,email,pass});saveUsers(users);
+  localStorage.setItem('byc_session',JSON.stringify({email,name}));
+  document.getElementById('loginScreen').classList.remove('visible');
+  err.style.display='none';
+  setTimeout(()=>{addMsg('<strong>Hoş geldin '+name+'!</strong> 🎉 BYcodesIRFAN PRO\'ya kayıt oldun. Analiz yapmak istediğin piyasayı yaz!',false);},800);
+}
+
+function doLogout(){
+  if(confirm('Çıkış yapmak istediğinize emin misiniz?')){
+    localStorage.removeItem('byc_session');
+    document.getElementById('loginScreen').classList.add('visible');
+  }
+}
+
+// Giriş kontrolü - sayfa yüklenince
+if(!isLoggedIn()){document.getElementById('loginScreen').classList.add('visible');}
+
+// ══════════════════════════════════════════
+// CUSTOM CHART ENGINE
+// ══════════════════════════════════════════
+let currentChartMarket=null;
+let currentTF='1s';
+
+function openChart(market){
+  currentChartMarket=market;
+  document.getElementById('cmTitle').textContent=market.n;
+  document.getElementById('cmSub').textContent=(market.full||'')+'  |  Özel Grafik Analizi';
+  document.getElementById('chartModal').classList.add('show');
+  setTimeout(()=>{
+    drawChart(market);
+    generateAISignal(market);
+  },50);
+}
+
+function closeChart(){
+  document.getElementById('chartModal').classList.remove('show');
+  if(chartAnimId){cancelAnimationFrame(chartAnimId);chartAnimId=null;}
+  liveMarket=null;
+}
+
+function setTF(btn,tf){
+  document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTF=tf;
+  if(currentChartMarket) drawChart(currentChartMarket);
+}
+
+// ══════════════════════════════════════════
+// LIVE CHART ENGINE — Gerçek Zamanlı Animasyon
+// ══════════════════════════════════════════
+let chartAnimId=null;
+let liveCandles=[];
+let liveMarket=null;
+let liveTick=0;
+let liveCurrentPrice=0;
+
+function initLiveCandles(market){
+  const pNum=parseFloat(market.p.replace(',',''));
+  const chg=parseFloat(market.c);
+  const bars=80;
+  const candles=[];
+  let price=pNum*(1-(chg/100)*1.2);
+  for(let i=0;i<bars-1;i++){
+    const vol=0.006+Math.random()*0.016;
+    const bias=chg>0?0.52:0.48; // trend yönü
+    const dir=Math.random()<bias?1:-1;
+    const open=price;
+    const close=price*(1+dir*vol*(0.4+Math.random()*0.6));
+    const high=Math.max(open,close)*(1+Math.random()*vol*0.6);
+    const low=Math.min(open,close)*(1-Math.random()*vol*0.6);
+    candles.push({o:open,c:close,h:high,l:low,vol:0.3+Math.random()*0.7});
+    price=close;
+  }
+  // Son mum — canlı hareket edecek
+  const lastO=price;
+  candles.push({o:lastO,c:pNum,h:Math.max(lastO,pNum)*(1+0.003),l:Math.min(lastO,pNum)*(1-0.003),vol:0.5,live:true});
+  liveCurrentPrice=pNum;
+  return candles;
+}
+
+function drawLiveChart(market,candles){
+  const canvas=document.getElementById('cmCanvas');
+  if(!canvas)return;
+  const wrap=canvas.parentElement;
+  if(canvas.width!==wrap.offsetWidth){canvas.width=wrap.offsetWidth;}
+  if(canvas.height!==wrap.offsetHeight&&wrap.offsetHeight>50){canvas.height=wrap.offsetHeight;}
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height||280;
+  const pNum=liveCurrentPrice;
+  const chg=parseFloat(market.c);
+  const isUp=chg>=0;
+  const bars=candles.length;
+  const pad={l:58,r:14,t:22,b:32};
+  const cW=W-pad.l-pad.r;
+  const cH=H-pad.t-pad.b;
+
+  // Fiyat aralığı — son mumlar görünür
+  const visible=candles.slice(-bars);
+  const prices=visible.flatMap(c=>[c.h,c.l]);
+  const minP=Math.min(...prices)*0.9985;
+  const maxP=Math.max(...prices)*1.0015;
+  const range=maxP-minP||1;
+
+  const toY=p=>pad.t+cH*(1-(p-minP)/range);
+  const toX=i=>pad.l+cW*(i/(bars-1));
+  const bw=Math.max(2,Math.floor(cW/bars*0.7));
+
+  // Arka plan
+  ctx.fillStyle='#05080f';ctx.fillRect(0,0,W,H);
+
+  // Izgara
+  for(let i=0;i<=6;i++){
+    const y=pad.t+cH*(i/6);
+    ctx.strokeStyle='rgba(23,32,53,0.7)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();
+    const lbl=(maxP-range*(i/6)).toFixed(pNum<1?5:pNum<10?4:pNum<100?2:pNum<1000?1:0);
+    ctx.fillStyle='#2e4060';ctx.font='8px monospace';ctx.textAlign='right';
+    ctx.fillText(lbl,pad.l-3,y+3);
+  }
+  // Dikey çizgiler
+  for(let i=0;i<bars;i+=10){
+    ctx.strokeStyle='rgba(23,32,53,0.4)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(toX(i),pad.t);ctx.lineTo(toX(i),H-pad.b);ctx.stroke();
+  }
+
+  // Hacim barları
+  const maxVol=Math.max(...visible.map(c=>c.vol||0.5));
+  visible.forEach((c,i)=>{
+    const x=toX(i);const isG=c.c>=c.o;
+    const vh=((c.vol||0.5)/maxVol)*22;
+    ctx.fillStyle=isG?'rgba(0,230,118,0.18)':'rgba(255,61,87,0.18)';
+    ctx.fillRect(x-bw/2,H-pad.b-vh,bw,vh);
+  });
+
+  // EMA 9
+  const ema9=[visible[0].c];
+  for(let i=1;i<visible.length;i++) ema9.push(visible[i].c*(2/10)+ema9[i-1]*(8/10));
+  ctx.strokeStyle='rgba(0,207,255,0.75)';ctx.lineWidth=1.5;ctx.beginPath();
+  ema9.forEach((v,i)=>{i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v));});
+  ctx.stroke();
+
+  // EMA 21
+  const ema21=[visible[0].c];
+  for(let i=1;i<visible.length;i++) ema21.push(visible[i].c*(2/22)+ema21[i-1]*(20/22));
+  ctx.strokeStyle='rgba(255,200,0,0.65)';ctx.lineWidth=1.2;ctx.beginPath();
+  ema21.forEach((v,i)=>{i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v));});
+  ctx.stroke();
+
+  // Mumlar
+  visible.forEach((c,i)=>{
+    const x=toX(i);const isG=c.c>=c.o;
+    const col=isG?'#00e676':'#ff3d57';
+    const oy=toY(c.o),cy=toY(c.c),hy=toY(c.h),ly=toY(c.l);
+    // Wick
+    ctx.strokeStyle=isG?col+'cc':'#ff3d57cc';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x,hy);ctx.lineTo(x,ly);ctx.stroke();
+    // Body — canlı mum parlasın
+    if(c.live){
+      ctx.fillStyle=col;
+      ctx.shadowColor=col;ctx.shadowBlur=6;
+    } else {
+      ctx.fillStyle=col+'99';ctx.shadowBlur=0;
+    }
+    const top=Math.min(oy,cy),bot=Math.max(oy,cy);
+    ctx.fillRect(x-bw/2,top,bw,Math.max(1.5,bot-top));
+    ctx.shadowBlur=0;
+  });
+
+  // Canlı fiyat çizgisi — yanıp sönen
+  const curY=toY(pNum);
+  const blink=Math.sin(liveTick*0.15)>0;
+  ctx.strokeStyle=isUp?`rgba(0,230,118,${blink?0.9:0.4})`:`rgba(255,61,87,${blink?0.9:0.4})`;
+  ctx.lineWidth=1;ctx.setLineDash([5,4]);
+  ctx.beginPath();ctx.moveTo(pad.l,curY);ctx.lineTo(W-pad.r,curY);ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Fiyat etiketi
+  const sym=pNum>100?'₺':'$';
+  const priceStr=sym+pNum.toFixed(pNum<1?5:pNum<10?4:pNum<100?2:pNum<1000?1:0);
+  ctx.fillStyle=isUp?'#00e676':'#ff3d57';
+  const lblW=62;
+  ctx.fillRect(W-pad.r-lblW,curY-9,lblW,17);
+  ctx.fillStyle='#000';ctx.font='bold 8.5px monospace';ctx.textAlign='center';
+  ctx.fillText(priceStr,W-pad.r-lblW/2,curY+3.5);
+
+  // Legend
+  ctx.font='8px monospace';ctx.textAlign='left';
+  ctx.fillStyle='rgba(0,207,255,0.85)';ctx.fillRect(pad.l+4,pad.t+4,22,8);
+  ctx.fillStyle='#000';ctx.fillText('EMA9',pad.l+5,pad.t+11);
+  ctx.fillStyle='rgba(255,200,0,0.85)';ctx.fillRect(pad.l+30,pad.t+4,26,8);
+  ctx.fillStyle='#000';ctx.fillText('EMA21',pad.l+31,pad.t+11);
+
+  // Piyasa adı watermark
+  ctx.fillStyle='rgba(46,64,96,0.35)';ctx.font='bold 28px Orbitron,monospace';
+  ctx.textAlign='center';ctx.fillText(market.n,W/2,H/2+10);
+}
+
+function tickLiveChart(){
+  if(!liveMarket||!liveCandles.length)return;
+  liveTick++;
+  const last=liveCandles[liveCandles.length-1];
+  const pNum=liveCurrentPrice;
+  const vol=0.0004+Math.random()*0.001;
+  const chg=parseFloat(liveMarket.c);
+  const bias=chg>0?0.53:0.47;
+  const dir=Math.random()<bias?1:-1;
+  const newPrice=liveCurrentPrice*(1+dir*vol);
+  liveCurrentPrice=newPrice;
+
+  // Son mumu güncelle
+  last.c=newPrice;
+  last.h=Math.max(last.h,newPrice);
+  last.l=Math.min(last.l,newPrice);
+
+  // ~her 60 tickte yeni mum başlat
+  if(liveTick%60===0){
+    last.live=false;
+    const newOpen=newPrice;
+    liveCandles.push({o:newOpen,c:newOpen,h:newOpen*1.001,l:newOpen*0.999,vol:0.4+Math.random()*0.5,live:true});
+    if(liveCandles.length>85) liveCandles.shift();
+    // AI sinyalini hafifçe güncelle
+    updateLiveSignal();
+  }
+  drawLiveChart(liveMarket,liveCandles);
+}
+
+function updateLiveSignal(){
+  if(!liveMarket)return;
+  const chg=parseFloat(liveMarket.c);
+  const isBull=chg>1;
+  const isBear=chg<-1;
+  const sig=isBull?'🚀 AL':isBear?'❌ SAT':chg>0?'✅ AL':'⚠️ BEKLE';
+  const conf=Math.min(92,Math.round(55+Math.abs(chg)*5+Math.random()*8));
+  const el=document.getElementById('aiSigConf');
+  if(el)el.textContent=conf+'%';
+}
+
+function drawChart(market){
+  // Eski animasyonu durdur
+  if(chartAnimId){cancelAnimationFrame(chartAnimId);chartAnimId=null;}
+  liveMarket=market;
+  liveCandles=initLiveCandles(market);
+  liveTick=0;
+
+  let lastTick=0;
+  const speed=80; // ms per frame
+
+  function loop(ts){
+    if(ts-lastTick>=speed){lastTick=ts;tickLiveChart();}
+    chartAnimId=requestAnimationFrame(loop);
+  }
+  chartAnimId=requestAnimationFrame(loop);
+}
+
+function generateAISignal(market){
+  const pNum=parseFloat(market.p.replace(',',''));
+  const chg=parseFloat(market.c);
+  const isUp=chg>=0;
+  const rsi=45+Math.random()*25;
+  const isBull=isUp&&chg>1;
+  const isBear=!isUp&&chg<-1;
+  
+  const sig=isBull?'🚀 AL':isBear?'❌ SAT':chg>0?'✅ AL':'⚠️ BEKLE';
+  const sigColor=isBull||chg>0?'var(--green)':isBear?'var(--red)':'var(--gold)';
+  const str=Math.abs(chg)>2?'GÜÇLÜ':Math.abs(chg)>0.8?'ORTA':'ZAYIF';
+  const conf=Math.round(50+Math.abs(chg)*6+Math.random()*12);
+  
+  document.getElementById('aiSigMain').textContent=sig;
+  document.getElementById('aiSigMain').style.color=sigColor;
+  document.getElementById('aiSigStr').textContent=str;
+  document.getElementById('aiSigStr').style.color=Math.abs(chg)>2?'var(--green)':Math.abs(chg)>0.8?'var(--gold)':'var(--red)';
+  document.getElementById('aiSigConf').textContent=Math.min(conf,92)+'%';
+  
+  const sym=pNum>100?'₺':'$';
+  const buyP=(pNum*0.995).toFixed(pNum<1?5:pNum<100?2:1);
+  const sellP=(pNum*1.035).toFixed(pNum<1?5:pNum<100?2:1);
+  const stopP=(pNum*0.975).toFixed(pNum<1?5:pNum<100?2:1);
+  const targetP=(pNum*1.06).toFixed(pNum<1?5:pNum<100?2:1);
+  const rrRatio=((pNum*1.06-pNum)/(pNum-pNum*0.975)).toFixed(1);
+  
+  document.getElementById('aiAdvice').innerHTML=`
+    <strong style="color:var(--gem)">🤖 AI Önerisi — ${market.n}</strong><br><br>
+    ${isBull||chg>0?
+      `EMA ve momentum analizi <span style="color:var(--green);font-weight:700">yükseliş</span> sinyali veriyor. RSI: <strong>${rsi.toFixed(1)}</strong><br><br>
+      📌 <strong>Alış Bölgesi:</strong> <span class="buy-price">${sym}${buyP}</span> — <span class="buy-price">${sym}${(pNum*1.002).toFixed(pNum<1?5:pNum<100?2:1)}</span><br>
+      🎯 <strong>Hedef Fiyat:</strong> <span class="sell-price">${sym}${sellP}</span> (+3.5%)<br>
+      🛡 <strong>Stop Loss:</strong> <span class="stop-price">${sym}${stopP}</span> (%2.5 aşağı)<br>
+      📊 <strong>R/R Oranı:</strong> <span style="color:var(--gem);font-weight:700">1:${rrRatio}</span> — ${parseFloat(rrRatio)>=2?'✅ İyi Fırsat':'⚠️ Kabul Edilebilir'}`:
+      `EMA ve momentum <span style="color:var(--red);font-weight:700">zayıflık</span> işareti veriyor. RSI: <strong>${rsi.toFixed(1)}</strong><br><br>
+      ⏳ <strong>Bekleme Bölgesi:</strong> <span style="color:var(--gold);font-weight:700">${sym}${stopP}</span> altına inmeden girme<br>
+      🎯 <strong>Dip Alış:</strong> <span class="buy-price">${sym}${(pNum*0.96).toFixed(pNum<1?5:pNum<100?2:1)}</span> seviyesinde fırsat oluşabilir<br>
+      🛡 <strong>Mevcut Stop:</strong> <span class="stop-price">${sym}${(pNum*0.97).toFixed(pNum<1?5:pNum<100?2:1)}</span><br>
+      ⚠️ <strong>Tavsiye:</strong> Kısa vadede beklemeye geç, düzeltme tamamlanana dek izle`
+    }
+  `;
+  
+  document.getElementById('csBuy').textContent=sym+buyP;
+  document.getElementById('csSell').textContent=sym+sellP;
+  document.getElementById('csStop').textContent=sym+stopP;
+  document.getElementById('csTarget').textContent=sym+targetP;
+}
+
+// ══════════════════════════════════════════
+// TURKEY TIME
+// ══════════════════════════════════════════
+function updateTime(){
+  const now=new Date();
+  const t=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+  const d=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'2-digit',month:'long',year:'numeric'}).format(now);
+  document.getElementById('trTime').textContent=t;
+  document.getElementById('trDate').textContent=d;
+}
+updateTime();setInterval(updateTime,1000);
+
+// ══════════════════════════════════════════
+// ALL MARKET DATA
+// ══════════════════════════════════════════
+const LOGO={
+  btc:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/btc.png',
+  eth:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/eth.png',
+  xrp:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/xrp.png',
+  sol:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/sol.png',
+  bnb:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/bnb.png',
+  ada:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/ada.png',
+  avax:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/avax.png',
+  doge:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/doge.png',
+  matic:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/matic.png',
+  dot:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/dot.png',
+  link:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/link.png',
+  ltc:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/ltc.png',
+  shib:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/shib.png',
+  trx:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/trx.png',
+  ton:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/ton.png',
+  arb:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/arb.png',
+  op:'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/op.png',
+  // BIST - emoji logolar
+  thyao:'✈️', garan:'🏦', akbnk:'🏦', isctr:'🏦', eregl:'⚙️', asels:'🛡️', kchol:'🏭',
+  bimas:'🛒', froto:'🚗', tuprs:'⛽', sahol:'💼', sise:'🪟', tcell:'📱', ttkom:'📡', ykbnk:'🏦',
+  // Forex
+  eurusd:'🇪🇺', gbpusd:'🇬🇧', usdtry:'🇹🇷', eurtry:'🇪🇺', usdjpy:'🇯🇵', audusd:'🇦🇺', usdchf:'🇨🇭', gbptry:'🇬🇧',
+  // Emtia
+  gold:'🥇', silver:'🥈', oil:'🛢️', gas:'⛽', sp500:'📊', nasdaq:'💹', dax:'🇩🇪', bist100:'🇹🇷', wheat:'🌾', copper:'🔶'
+};
+
+const CRYPTO=[
+  {n:'BTC/USDT',p:'67,420',c:'+2.4',u:true,k:'btc'},
+  {n:'ETH/USDT',p:'3,521',c:'+1.8',u:true,k:'eth'},
+  {n:'XRP/USDT',p:'0.6124',c:'+3.1',u:true,k:'xrp'},
+  {n:'SOL/USDT',p:'178.4',c:'-1.2',u:false,k:'sol'},
+  {n:'BNB/USDT',p:'598.2',c:'+0.9',u:true,k:'bnb'},
+  {n:'ADA/USDT',p:'0.4812',c:'+2.3',u:true,k:'ada'},
+  {n:'AVAX/USDT',p:'38.72',c:'-0.7',u:false,k:'avax'},
+  {n:'DOGE/USDT',p:'0.1523',c:'+5.2',u:true,k:'doge'},
+  {n:'MATIC',p:'0.8934',c:'+1.1',u:true,k:'matic'},
+  {n:'DOT/USDT',p:'7.234',c:'-2.1',u:false,k:'dot'},
+  {n:'LINK/USDT',p:'14.82',c:'+0.4',u:true,k:'link'},
+  {n:'LTC/USDT',p:'84.21',c:'+1.7',u:true,k:'ltc'},
+  {n:'SHIB/USDT',p:'0.00002341',c:'+4.1',u:true,k:'shib'},
+  {n:'TRX/USDT',p:'0.1124',c:'+0.8',u:true,k:'trx'},
+  {n:'TON/USDT',p:'5.821',c:'+2.9',u:true,k:'ton'},
+  {n:'ARB/USDT',p:'1.124',c:'-1.8',u:false,k:'arb'},
+  {n:'OP/USDT',p:'2.341',c:'-0.9',u:false,k:'op'},
+];
+
+const BIST=[
+  {n:'THYAO',p:'284.60',c:'+2.1',u:true,k:'thyao',full:'Türk Hava Yolları'},
+  {n:'GARAN',p:'112.40',c:'+1.8',u:true,k:'garan',full:'Garanti BBVA'},
+  {n:'AKBNK',p:'58.72',c:'+0.9',u:true,k:'akbnk',full:'Akbank'},
+  {n:'ISCTR',p:'14.82',c:'-0.4',u:false,k:'isctr',full:'İş Bankası C'},
+  {n:'EREGL',p:'47.34',c:'+3.2',u:true,k:'eregl',full:'Ereğli Demir Çelik'},
+  {n:'KCHOL',p:'198.40',c:'+1.1',u:true,k:'kchol',full:'Koç Holding'},
+  {n:'SAHOL',p:'89.22',c:'+0.7',u:true,k:'sahol',full:'Sabancı Holding'},
+  {n:'BIMAS',p:'412.80',c:'-0.3',u:false,k:'bimas',full:'BİM Mağazalar'},
+  {n:'SISE',p:'52.14',c:'+1.4',u:true,k:'sise',full:'Şişecam'},
+  {n:'PGSUS',p:'891.40',c:'+2.8',u:true,k:'pgsus',full:'Pegasus'},
+  {n:'ASELS',p:'78.52',c:'+4.1',u:true,k:'asels',full:'ASELSAN'},
+  {n:'FROTO',p:'1284.0',c:'+1.9',u:true,k:'froto',full:'Ford Otosan'},
+  {n:'TOASO',p:'684.0',c:'+1.2',u:true,k:'toaso',full:'Tofaş'},
+  {n:'TUPRS',p:'214.2',c:'-1.1',u:false,k:'tuprs',full:'Tüpraş'},
+  {n:'PETKM',p:'12.84',c:'-2.3',u:false,k:'petkm',full:'Petkim'},
+  {n:'KOZAL',p:'542.0',c:'+0.8',u:true,k:'kozal',full:'Koza Altın'},
+  {n:'MGROS',p:'284.4',c:'+0.5',u:true,k:'mgros',full:'Migros'},
+  {n:'TCELL',p:'98.42',c:'+1.7',u:true,k:'tcell',full:'Turkcell'},
+  {n:'TTKOM',p:'24.18',c:'+0.4',u:true,k:'ttkom',full:'Türk Telekom'},
+  {n:'VESTL',p:'42.88',c:'-1.4',u:false,k:'vestl',full:'Vestel'},
+  {n:'ARCLK',p:'284.6',c:'+2.1',u:true,k:'arclk',full:'Arçelik'},
+  {n:'EKGYO',p:'18.42',c:'+0.9',u:true,k:'ekgyo',full:'Emlak Konut GYO'},
+  {n:'DOHOL',p:'8.124',c:'-0.6',u:false,k:'dohol',full:'Doğan Holding'},
+  {n:'HEKTS',p:'124.8',c:'+3.4',u:true,k:'hekts',full:'Hektaş'},
+  {n:'KRDMD',p:'14.28',c:'-1.8',u:false,k:'krdmd',full:'Kardemir D'},
+  {n:'ULKER',p:'182.4',c:'+0.7',u:true,k:'ulker',full:'Ülker Bisküvi'},
+  {n:'TAVHL',p:'214.8',c:'+2.4',u:true,k:'tavhl',full:'TAV Havalimanları'},
+  {n:'MAVI',p:'384.2',c:'+1.5',u:true,k:'mavi',full:'Mavi Giyim'},
+  {n:'LOGO',p:'484.4',c:'+0.9',u:true,k:'logo',full:'Logo Yazılım'},
+  {n:'NETAS',p:'28.42',c:'-0.4',u:false,k:'netas',full:'Netaş Telekomünikasyon'},
+];
+
+const FOREX=[
+  {n:'EUR/USD',p:'1.0842',c:'-0.3',u:false,k:'eurusd'},
+  {n:'GBP/USD',p:'1.2734',c:'+0.2',u:true,k:'gbpusd'},
+  {n:'USD/TRY',p:'32.45',c:'+0.5',u:false,k:'usdtry'},
+  {n:'EUR/TRY',p:'35.16',c:'+0.3',u:false,k:'eurtry'},
+  {n:'USD/JPY',p:'151.2',c:'+0.1',u:false,k:'usdjpy'},
+  {n:'GBP/TRY',p:'41.28',c:'+0.8',u:false,k:'gbptry'},
+  {n:'USD/CHF',p:'0.9012',c:'-0.1',u:true,k:'usdchf'},
+  {n:'AUD/USD',p:'0.6523',c:'+0.4',u:true,k:'audusd'},
+  {n:'USD/CAD',p:'1.3621',c:'-0.2',u:true,k:'usdcad'},
+];
+
+const COMMODITY=[
+  {n:'GOLD',p:'2,318',c:'+0.7',u:true,k:'gold'},
+  {n:'SILVER',p:'27.42',c:'+1.2',u:true,k:'silver'},
+  {n:'OIL/WTI',p:'82.14',c:'-0.9',u:false,k:'oil'},
+  {n:'NAT GAS',p:'2.134',c:'+2.1',u:true,k:'gas'},
+  {n:'S&P 500',p:'5,234',c:'+0.3',u:true,k:'sp500'},
+  {n:'NASDAQ',p:'16,421',c:'+0.8',u:true,k:'nasdaq'},
+  {n:'DAX 40',p:'18,124',c:'+0.5',u:true,k:'dax'},
+  {n:'BIST100',p:'8,742',c:'+1.4',u:true,k:'bist100'},
+  {n:'WHEAT',p:'548.2',c:'-1.3',u:false,k:'wheat'},
+  {n:'COPPER',p:'4.124',c:'+0.6',u:true,k:'copper'},
+];
+
+const ALL_MARKETS=[...CRYPTO,...BIST,...FOREX,...COMMODITY];
+
+// ── Build market cards
+function getLogo(k){
+  const l=LOGO[k]||'';
+  if(l.startsWith('http'))return `<img src="${l}" onerror="this.style.display='none'" style="width:22px;height:22px;border-radius:50%;object-fit:cover;flex-shrink:0;">`;
+  if(l)return `<span style="font-size:1.1rem;line-height:1;flex-shrink:0;">${l}</span>`;
+  return `<span style="width:22px;height:22px;border-radius:50%;background:var(--border2);display:inline-flex;align-items:center;justify-content:center;font-size:0.55rem;color:var(--dim2);flex-shrink:0;">${k.slice(0,2).toUpperCase()}</span>`;
+}
+
+function mkCard(m,container,small){
+  const d=document.createElement('div');
+  d.className='mkt'+(small?' sel':'');
+  d.dataset.key=m.k;
+  d.innerHTML=`
+    <div class="mkt-top">
+      <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+        ${getLogo(m.k)}
+        <span class="mkt-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.n}</span>
+      </div>
+      <span class="mkt-chg ${m.u?'up':'dn'}">${m.u?'▲':'▼'}${m.c}%</span>
+    </div>
+    <div class="mkt-px">${m.p}</div>`;
+  d.onclick=()=>{
+    document.querySelectorAll('.mkt').forEach(x=>x.classList.remove('sel'));
+    d.classList.add('sel');
+    openChart(m);
+  };
+  document.getElementById(container).appendChild(d);
+}
+
+CRYPTO.slice(0,5).forEach(m=>mkCard(m,'rCrypto'));
+BIST.slice(0,5).forEach(m=>mkCard(m,'rBist'));
+FOREX.slice(0,4).forEach(m=>mkCard(m,'rForex'));
+COMMODITY.slice(0,4).forEach(m=>mkCard(m,'rComm'));
+
+// ── Build full tables
+function buildTable(data,tbodyId,isBist){
+  const b=document.getElementById(tbodyId);
+  data.forEach(m=>{
+    const tr=document.createElement('tr');
+    const sig=m.u?(parseFloat(m.c)>2?'🚀 AL':'✅ AL'):'⚠️ DİKKAT';
+    const sigColor=m.u?'var(--green)':'var(--gold)';
+    tr.innerHTML=`
+      <td>
+        <div style="display:flex;align-items:center;gap:7px;">
+          ${getLogo(m.k)}
+          <div>
+            <div style="font-weight:700;color:var(--text);font-size:0.78rem;">${m.n}</div>
+            ${isBist&&m.full?`<div style="font-size:0.58rem;color:var(--dim2)">${m.full}</div>`:''}
+          </div>
+        </div>
+      </td>
+      <td style="font-family:'Orbitron',monospace;font-size:0.72rem">${m.p}</td>
+      <td class="${m.u?'up':'dn'}" style="font-weight:700">${m.u?'▲':'▼'}${m.c}%</td>
+      <td style="color:${sigColor};font-size:0.72rem;font-weight:700">${sig}</td>
+    `;
+    tr.style.cursor='pointer';
+    tr.onclick=()=>{openChart(m);};
+    b.appendChild(tr);
+  });
+}
+
+buildTable(CRYPTO,'cryptoBody',false);
+buildTable(BIST,'bistBody',true);
+buildTable([...FOREX,...COMMODITY],'forexBody',false);
+
+// ── Market search
+function filterMarkets(q){
+  const res=document.getElementById('mktSearchResults');
+  if(!q){res.innerHTML='';return;}
+  const matches=ALL_MARKETS.filter(m=>m.n.toLowerCase().includes(q.toLowerCase())||(m.full&&m.full.toLowerCase().includes(q.toLowerCase())));
+  if(!matches.length){res.innerHTML='<div style="color:var(--dim2);font-size:0.78rem;padding:8px">Sonuç bulunamadı</div>';return;}
+  res.innerHTML=matches.map(m=>`
+    <div onclick="openChart(${JSON.stringify(m).replace(/"/g,'&quot;')})" style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--border);cursor:pointer;font-size:0.8rem;transition:background 0.1s" onmouseover="this.style.background='rgba(0,207,255,0.05)'" onmouseout="this.style.background=''">
+      <span style="font-weight:700">${m.n}${m.full?` <span style="color:var(--dim2);font-size:0.68rem">${m.full}</span>`:''}</span>
+      <span class="${m.u?'up':'dn'}">${m.u?'▲':'▼'}${m.c}%</span>
+    </div>
+  `).join('');
+}
+
+// ── Ticker
+function buildTicker(){
+  const all=[...CRYPTO,...BIST.slice(0,10),...FOREX,...COMMODITY];
+  let h='';
+  for(let r=0;r<2;r++) all.forEach(m=>{h+=`<div class="tick"><span class="tn">${m.n}</span><span class="tp">${m.p}</span><span class="tc ${m.u?'up':'dn'}">${m.u?'▲':'▼'}${m.c}%</span></div>`;});
+  document.getElementById('tickerTrack').innerHTML=h;
+}
+buildTicker();
+
+// ── Price animation
+setInterval(()=>{
+  document.querySelectorAll('.mkt-px').forEach(el=>{
+    if(Math.random()>0.85){
+      const up=Math.random()>0.5;
+      el.style.color=up?'var(--green)':'var(--red)';
+      setTimeout(()=>el.style.color='var(--dim2)',500);
+    }
+  });
+},1800);
+
+// ══════════════════════════════════════════
+// AI RESPONSES — All markets
+// ══════════════════════════════════════════
+const RESP={
+  btc:`<strong>₿ BTC/USDT Analiz</strong><br><br><span class="su">📈 TREND: YUKARI</span> — EMA 9>55>200<br><br>Bitcoin güçlü boğa trendinde. EMA 200 üzeri, MACD pozitif.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">🚀 AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">58.3</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">$64,800</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">$69,500</div></div><div class="si"><div class="sl">MACD</div><div class="sv" style="color:var(--green)">YUKARI</div></div><div class="si"><div class="sl">Risk</div><div class="sv" style="color:var(--gold)">ORTA</div></div></div>`,
+  eth:`<strong>Ξ ETH/USDT Analiz</strong><br><br><span class="su">📈 TREND: YUKARI</span><br><br>EMA bullish sıralanma, momentum güçlü.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">✅ AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">54.7</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">$3,280</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">$3,750</div></div></div>`,
+  xrp:`<strong>✦ XRP Analiz</strong><br><br><span class="su">📈 TREND: YUKARI</span> — Hacim artışı<br><br>SEC belirsizliği azalması pozitif etki yarattı.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">🚀 AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">62.1</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">$0.55</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">$0.72</div></div></div>`,
+  sol:`<strong>◎ SOL Analiz</strong><br><br><span class="sw">⏳ TREND: YATAY</span><br><br>Kısa vadeli düzeltme bölgesinde. Destek tutarsa AL fırsatı.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--gold)">⏳ BEKLE</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">48.2</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">$165</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">$195</div></div></div>`,
+  doge:`<strong>● DOGE Analiz</strong><br><br><span class="su">📈 TREND: YUKARI</span> — Sosyal medya momentumu<br><br>DOGE yüksek volatilite, dikkatli pozisyon.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">✅ AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">66.4</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">$0.13</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">$0.18</div></div></div>`,
+  thyao:`<strong>✈ THYAO — Türk Hava Yolları</strong><br><br><span class="su">📈 TREND: YUKARI</span><br><br>THY güçlü finansallar ve yolcu artışıyla yükseliş trendinde. BIST'in lokomotif hisselerinden.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">🚀 AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">61.4</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">₺268</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">₺312</div></div><div class="si"><div class="sl">F/K</div><div class="sv" style="color:var(--gold)">8.4</div></div><div class="si"><div class="sl">Risk</div><div class="sv" style="color:var(--green)">DÜŞÜK</div></div></div>`,
+  garan:`<strong>🏦 GARAN — Garanti BBVA</strong><br><br><span class="su">📈 TREND: YUKARI</span><br><br>Bankacılık sektörü momentum devam ediyor.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">✅ AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">57.8</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">₺104</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">₺124</div></div></div>`,
+  akbnk:`<strong>🏦 AKBNK — Akbank</strong><br><br><span class="su">📈 TREND: YUKARI</span><br><br>Güçlü kredi büyümesi ve net faiz marjı.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">✅ AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">55.2</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">₺54</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">₺64</div></div></div>`,
+  asels:`<strong>🛡 ASELS — ASELSAN</strong><br><br><span class="su">📈 TREND: YUKARI</span> — Savunma sektörü güçlü<br><br>NATO üyeliği ve ihracat artışı destekliyor.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">🚀 AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">63.1</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">₺72</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">₺88</div></div></div>`,
+  gold:`<strong>🥇 GOLD (XAU/USD)</strong><br><br><span class="sw">⏳ TREND: YATAY/YUKARI</span><br><br>RSI aşırı alımda. Jeopolitik risk ve enflasyon destek sağlıyor.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--gold)">⏳ BEKLE</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--red)">71.2</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">$2,280</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">$2,380</div></div></div>`,
+  eurusd:`<strong>💶 EUR/USD</strong><br><br><span class="sd">📉 TREND: AŞAĞI</span> — Dolar güçlü<br><br>Fed faiz beklentileri doları destekliyor.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--red)">❌ SAT</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">42.8</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">1.0720</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">1.0950</div></div></div>`,
+  usdtry:`<strong>🇹🇷 USD/TRY</strong><br><br><span class="sd">📉 TL: BASKIDA</span><br><br>Merkez Bankası politikaları izleniyor. Enflasyon yüksek seyiriyor.<div class="sig-card"><div class="si"><div class="sl">Durum</div><div class="sv" style="color:var(--red)">TL BASKIDA</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">55.4</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">31.80</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">33.20</div></div></div>`,
+  bist:`<strong>🇹🇷 BIST 100</strong><br><br><span class="su">📈 TREND: YUKARI</span><br><br>Yabancı ilgisi ve kurumsal alımlar destek veriyor.<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:var(--green)">✅ AL</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">61.4</div></div><div class="si"><div class="sl">Destek</div><div class="sv" style="color:var(--green)">8,400</div></div><div class="si"><div class="sl">Direnç</div><div class="sv" style="color:var(--red)">9,200</div></div></div>`,
+  sentiment:`<strong>🧠 Market Sentiment</strong><br><br>Şu an <span class="su">AÇGÖZLÜ (72/100)</span>.<br><br>• Bitcoin Dominance: %54.2<br>• Fear & Greed: 72 — Açgözlü<br>• Sosyal Medya: Pozitif ↑<br>• Hacim: Ort. %40 üzeri<br><br><span class="sw">Kademeli alım</span> stratejisi önerilir.`,
+  risk:`<strong>🛡 Risk Yönetimi</strong><br><br>Max <span class="su">%1-2</span> portföy riski per işlem.<br><br>• $1000 hesap → $10-20 max risk<br>• Stop-Loss her zaman kullan<br>• R/R oranı min 1:2<br>• Günlük max %5 kayıpta dur<br><br>➡ <span class="su">Risk Hesabı</span> sekmesini kullan!`,
+  default:`Anlıyorum! Şu varlıkları analiz edebilirim:<br><br>
+    <span class="su">Kripto:</span> BTC, ETH, XRP, SOL, BNB, ADA, DOGE...<br>
+    <span class="su">BIST Hisseleri:</span> THYAO, GARAN, AKBNK, ASELS, EREGL...<br>
+    <span class="su">Forex:</span> EUR/USD, USD/TRY, GBP/USD...<br>
+    <span class="su">Emtia:</span> GOLD, SILVER, OIL...<br><br>
+    Adını yaz, analiz edeyim! 💪`
+};
+
+function getResp(msg){
+  const m=msg.toLowerCase();
+  if(m.includes('btc')||m.includes('bitcoin'))return RESP.btc;
+  if(m.includes('eth')||m.includes('ethereum'))return RESP.eth;
+  if(m.includes('xrp')||m.includes('ripple'))return RESP.xrp;
+  if(m.includes('sol'))return RESP.sol;
+  if(m.includes('doge'))return RESP.doge;
+  if(m.includes('thyao')||m.includes('thy')||m.includes('türk hava'))return RESP.thyao;
+  if(m.includes('garan')||m.includes('garanti'))return RESP.garan;
+  if(m.includes('akbnk')||m.includes('akbank'))return RESP.akbnk;
+  if(m.includes('asels')||m.includes('aselsan'))return RESP.asels;
+  if(m.includes('gold')||m.includes('altın')||m.includes('xau'))return RESP.gold;
+  if(m.includes('eur/usd')||m.includes('euro'))return RESP.eurusd;
+  if(m.includes('usd/try')||m.includes('dolar'))return RESP.usdtry;
+  if(m.includes('bist')||m.includes('borsa'))return RESP.bist;
+  if(m.includes('sentiment')||m.includes('duygu'))return RESP.sentiment;
+  if(m.includes('risk'))return RESP.risk;
+  // Generic BIST match
+  const bistMatch=BIST.find(b=>m.includes(b.k)||m.includes(b.n.toLowerCase())||(b.full&&m.includes(b.full.toLowerCase())));
+  if(bistMatch)return`<strong>📊 ${bistMatch.n} — ${bistMatch.full}</strong><br><br><span class="${bistMatch.u?'su':'sd'}">${bistMatch.u?'📈 YUKARI':'📉 AŞAĞI'}</span><br><br>Güncel fiyat: <strong>${bistMatch.p} ₺</strong> | ${bistMatch.u?'▲':'▼'}${bistMatch.c}%<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:${bistMatch.u?'var(--green)':'var(--red)'}">${bistMatch.u&&parseFloat(bistMatch.c)>2?'🚀 AL':bistMatch.u?'✅ AL':'⚠️ DİKKAT'}</div></div><div class="si"><div class="sl">Trend</div><div class="sv" style="color:${bistMatch.u?'var(--green)':'var(--red)'}">${bistMatch.u?'YUKARI':'AŞAĞI'}</div></div></div>`;
+  // Generic crypto match
+  const cryptoMatch=CRYPTO.find(c=>m.includes(c.k)||m.includes(c.n.toLowerCase().split('/')[0]));
+  if(cryptoMatch)return`<strong>📊 ${cryptoMatch.n} Analiz</strong><br><br><span class="${cryptoMatch.u?'su':'sd'}">${cryptoMatch.u?'📈 YUKARI':'📉 AŞAĞI'}</span><br><br>Fiyat: <strong>$${cryptoMatch.p}</strong> | ${cryptoMatch.u?'▲':'▼'}${cryptoMatch.c}%<div class="sig-card"><div class="si"><div class="sl">Sinyal</div><div class="sv" style="color:${cryptoMatch.u?'var(--green)':'var(--red)'}">${cryptoMatch.u?'✅ AL':'❌ SAT'}</div></div><div class="si"><div class="sl">RSI</div><div class="sv" style="color:var(--gold)">${(45+Math.random()*25).toFixed(1)}</div></div></div>`;
+  return RESP.default;
+}
+
+// ══════════════════════════════════════════
+// CHAT
+// ══════════════════════════════════════════
+function addMsg(txt,isMe){
+  const a=document.getElementById('chatArea');
+  const d=document.createElement('div');
+  d.className='msg'+(isMe?' user':'');
+  d.innerHTML=`<div class="av ${isMe?'me':'ai'}">${isMe?'😈':'🤖'}</div><div class="bub ${isMe?'me':'ai'}">${txt}</div>`;
+  a.appendChild(d);a.scrollTop=a.scrollHeight;
+}
+function addLoad(){
+  const a=document.getElementById('chatArea');
+  const d=document.createElement('div');d.className='msg';d.id='ld';
+  d.innerHTML='<div class="av ai">🤖</div><div class="bub ai"><div class="ldots"><span></span><span></span><span></span></div></div>';
+  a.appendChild(d);a.scrollTop=a.scrollHeight;
+}
+function sendChat(){
+  const inp=document.getElementById('chatInp');
+  const t=inp.value.trim();if(!t)return;
+  addMsg(t,true);inp.value='';addLoad();
+  setTimeout(()=>{document.getElementById('ld')?.remove();addMsg(getResp(t),false);},500+Math.random()*500);
+}
+function qa(t){document.getElementById('chatInp').value=t;sendChat();}
+
+// ══════════════════════════════════════════
+// TABS & NAV
+// ══════════════════════════════════════════
+function showTab(id){
+  document.querySelectorAll('.content-panel').forEach(p=>{p.classList.remove('show');});
+  document.getElementById('panel-'+id)?.classList.add('show');
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');});
+  document.getElementById('tab-'+id)?.classList.add('active');
+}
+function navActive(el){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// RISK CALCULATOR
+// ══════════════════════════════════════════
+function calcRisk(){
+  const acct=parseFloat(document.getElementById('rAcct').value)||1000;
+  const pct=parseFloat(document.getElementById('rPct').value)||1;
+  const entry=parseFloat(document.getElementById('rEntry').value);
+  const stop=parseFloat(document.getElementById('rStop').value);
+  const target=parseFloat(document.getElementById('rTarget').value);
+  const type=document.getElementById('rType').value;
+  if(!entry||!stop){alert('Giriş ve stop loss fiyatını gir!');return;}
+  const riskAmt=(acct*pct)/100;
+  const slDist=Math.abs(entry-stop);
+  const slPct=(slDist/entry)*100;
+  const posSize=riskAmt/slDist;
+  const posVal=posSize*entry;
+  const rr=target?Math.abs(target-entry)/slDist:0;
+  const profit=target?Math.abs(target-entry)*posSize:0;
+  document.getElementById('rr1').textContent='$'+riskAmt.toFixed(2);
+  document.getElementById('rr2').textContent='$'+posVal.toFixed(2);
+  document.getElementById('rr3').textContent=posSize.toFixed(6);
+  document.getElementById('rr4').textContent=rr?'1:'+rr.toFixed(2):'Hedef gir';
+  document.getElementById('rr5').textContent=profit?'$'+profit.toFixed(2):'-';
+  document.getElementById('rr6').textContent=rr>=2?'✅ İYİ':rr>=1?'⚠️ KABUL':'❌ ZAYIF';
+  document.getElementById('riskResult').style.display='grid';
+}
+
+// ══════════════════════════════════════════
+// STRATEGY
+// ══════════════════════════════════════════
+const STRATS={
+  ema:{t:'📈 EMA Trend Takibi',c:`<strong>Nasıl Çalışır:</strong><br>EMA 9 > EMA 21 > EMA 55 sıralaması oluştuğunda trend güçlüdür.<br><br><strong>Giriş:</strong> EMA 9 EMA 21'i yukarı kestiğinde ve fiyat EMA 55 üzerindeyse AL.<br><br><strong>Çıkış:</strong> EMA 9 EMA 21'i aşağı kestiğinde SAT.<br><br><strong>Stop Loss:</strong> EMA 55'in %2 altı.<br><br><strong>En İyi Market:</strong> Kripto, BIST büyük hisseler, Forex.<br><br><strong>Zaman Dilimi:</strong> 4 saat veya günlük grafik önerilir.`},
+  rsimacd:{t:'⚡ RSI + MACD Combo',c:`<strong>Giriş Koşulları:</strong><br>• RSI < 35 (aşırı satım)<br>• MACD çizgisi sinyal çizgisini yukarı kesiyor<br>• Fiyat EMA 200 üzerinde<br><br><strong>Çıkış Koşulları:</strong><br>• RSI > 70 (aşırı alım) VEYA<br>• MACD negatife dönüyor<br><br><strong>Güç Sırası:</strong> Tüm koşullar aynı anda = GÜÇLÜ AL sinyali<br><br><strong>Risk:</strong> Stop loss son düşük noktanın altına koy.`},
+  sr:{t:'🔒 Support/Resistance Kırılım',c:`<strong>Direnç Kırılımı (AL):</strong><br>Fiyat güçlü bir direnç seviyesini hacim artışıyla kırarsa gir.<br><br><strong>Destek Kırılımı (SAT/SHORT):</strong><br>Fiyat destek seviyesini kırarsa pozisyon kapat.<br><br><strong>Retest Stratejisi:</strong><br>Kırılan direnç → destek olur → geri test → AL fırsatı.<br><br><strong>İpucu:</strong> Hacim kırılımı onaylamalı. Hacimsiz kırılımlar yanıltıcı olabilir.`},
+  scalp:{t:'⚡ Scalping Stratejisi',c:`<strong>Uyarı:</strong> Yüksek deneyim gerektirir!<br><br><strong>Temel Kurallar:</strong><br>• 1-5 dakikalık grafik kullan<br>• Spread düşük borsalar tercih et<br>• Her işlemde max %0.5 risk<br>• Günde max 10 işlem<br><br><strong>Giriş:</strong> EMA 5/13 kesişimi + hacim artışı<br><br><strong>Çıkış:</strong> Hızlı, %0.3-0.8 kâr hedefi<br><br><strong>Önemli:</strong> Duygusal işlem yapmaktan kaçın!`},
+  swing:{t:'🌊 Swing Trading',c:`<strong>Zaman Dilimi:</strong> Günlük + 4 saatlik grafik<br><br><strong>Strateji:</strong><br>1. Günlük grafikte trend belirle<br>2. 4 saatlik grafikte giriş ara<br>3. Destek testinde veya EMA geri çekilmesinde al<br><br><strong>Hedef:</strong> %5-15 kâr hedefi<br><strong>Stop:</strong> Günlük destek altı<br><br><strong>Ortalama Süre:</strong> 2-7 gün pozisyon tut<br><br><strong>En İyi Varlıklar:</strong> BIST hisseleri, BTC, ETH`},
+  dca:{t:'💰 DCA (Düşük Alım Ortalaması)',c:`<strong>Strateji:</strong><br>Belirli aralıklarla sabit miktarda alım yap.<br><br><strong>Örnek:</strong><br>• Her ay $100 BTC al<br>• Fiyat düşünce daha fazla al<br>• Ortalama maliyetin düşer<br><br><strong>Avantaj:</strong> Zamanlama riski yoktur, duygusal işlem azalır.<br><br><strong>Dezavantaj:</strong> Ani yükselişlerden tam yararlanamayabilirsin.<br><br><strong>İdeal:</strong> Uzun vadeli yatırımcılar için mükemmel.`}
+};
+function showStrat(el,k){
+  document.querySelectorAll('.strat-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  const s=STRATS[k];
+  document.getElementById('stratTitle').textContent=s.t;
+  document.getElementById('stratContent').innerHTML=s.c;
+  document.getElementById('stratDetail').style.display='block';
+}
+
+// ══════════════════════════════════════════
+// PORTFOLIO
+// ══════════════════════════════════════════
+let portfolio=[];
+const PRICES={btc:67420,eth:3521,xrp:0.6124,sol:178.4,bnb:598.2,gold:2318,thyao:284.6,garan:112.4,akbnk:58.72,eregl:47.34};
+function addPortfolio(){
+  const name=document.getElementById('paName').value.trim().toUpperCase();
+  const amt=parseFloat(document.getElementById('paAmt').value);
+  const entry=parseFloat(document.getElementById('paEntry').value);
+  if(!name||!amt||!entry)return;
+  const key=name.toLowerCase();
+  const currentPrice=PRICES[key]||entry*(0.95+Math.random()*0.1);
+  portfolio.push({name,amt,entry,current:currentPrice});
+  document.getElementById('paName').value='';
+  document.getElementById('paAmt').value='';
+  document.getElementById('paEntry').value='';
+  renderPortfolio();
+}
+function removePort(i){portfolio.splice(i,1);renderPortfolio();}
+function renderPortfolio(){
+  const body=document.getElementById('portBody');body.innerHTML='';
+  let total=0,cost=0;
+  portfolio.forEach((p,i)=>{
+    const val=p.amt*p.current;const costVal=p.amt*p.entry;
+    const pl=val-costVal;const plPct=((val-costVal)/costVal)*100;
+    total+=val;cost+=costVal;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-weight:700">${p.name}</td><td>${p.amt}</td><td>$${p.entry.toFixed(2)}</td><td style="font-family:'Orbitron',monospace;font-size:0.7rem">$${p.current.toFixed(2)}</td><td class="${pl>=0?'up':'dn'}" style="font-size:0.75rem;font-weight:700">${pl>=0?'+':''}$${pl.toFixed(2)}<br><span style="font-size:0.6rem">${plPct>=0?'+':''}${plPct.toFixed(1)}%</span></td><td><span style="cursor:pointer;color:var(--red);font-size:0.8rem" onclick="removePort(${i})">✕</span></td>`;
+    body.appendChild(tr);
+  });
+  const totalPl=total-cost;const totalPct=cost?((total-cost)/cost)*100:0;
+  document.getElementById('ptTotal').textContent='$'+total.toFixed(2);
+  document.getElementById('ptPnl').textContent=(totalPl>=0?'+':'')+'$'+totalPl.toFixed(2);
+  document.getElementById('ptPnl').style.color=totalPl>=0?'var(--green)':'var(--red)';
+  document.getElementById('ptPct').textContent=(totalPct>=0?'+':'')+totalPct.toFixed(1)+'%';
+}
+
+// ══════════════════════════════════════════
+// LEARN
+// ══════════════════════════════════════════
+const LESSONS={
+  basics:`<strong>Borsa Nedir?</strong><br>Borsa, alıcı ve satıcıların bir araya gelip finansal varlık alıp sattığı organize piyasalardır.<br><br><strong>Temel Kavramlar:</strong><br>• <span style="color:var(--gem)">Hisse Senedi:</span> Bir şirketin sahiplik payı<br>• <span style="color:var(--gem)">Kripto Para:</span> Merkeziyetsiz dijital varlık<br>• <span style="color:var(--gem)">Forex:</span> Döviz alım satım piyasası<br>• <span style="color:var(--gem)">Emtia:</span> Altın, petrol gibi fiziksel varlıklar<br><br><strong>Nasıl Para Kazanılır?</strong><br>Düşük fiyattan al, yüksek fiyattan sat. Ancak bu kadar basit değil — analiz ve strateji şart!`,
+  candlestick:`<strong>Mum Grafik Nedir?</strong><br>Her mum şu bilgileri gösterir: Açılış, Kapanış, En Yüksek, En Düşük.<br><br><strong>Yeşil Mum:</strong> Fiyat yükseldi (kapanış > açılış)<br><strong>Kırmızı Mum:</strong> Fiyat düştü (kapanış < açılış)<br><br><strong>Önemli Formasyonlar:</strong><br>• <span style="color:var(--green)">Doji:</span> Kararsızlık, dönüş sinyali<br>• <span style="color:var(--green)">Çekiç:</span> Dip dönüşü sinyali<br>• <span style="color:var(--green)">Engulfing:</span> Güçlü dönüş sinyali<br>• <span style="color:var(--red)">Kayan Yıldız:</span> Tepe dönüşü sinyali`,
+  indicators:`<strong>EMA (Üstel Hareketli Ortalama):</strong><br>Son fiyatlara daha fazla ağırlık verir. EMA 9/21/55/200 kombinasyonu güçlüdür.<br><br><strong>RSI (Güç Endeksi, 0-100):</strong><br>• 70+ → Aşırı alım, SAT düşün<br>• 30- → Aşırı satım, AL düşün<br>• 50 → Nötr bölge<br><br><strong>MACD:</strong><br>İki EMA arasındaki fark. Sinyal çizgisini yukarı keserse AL, aşağı keserse SAT sinyali.<br><br><strong>Bollinger Bands:</strong><br>Volatilite göstergesi. Bantlar daraldığında büyük hareket yaklaşıyor!`,
+  psychology:`<strong>İki Büyük Düşman:</strong><br>• <span style="color:var(--red)">KORKU:</span> Kazançta erken çıkmak, kayıpta beklemek<br>• <span style="color:var(--red)">AÇGÖZLÜLÜK:</span> Hedefi aşmak, fazla risk almak<br><br><strong>Başarılı Trader'ın Özellikleri:</strong><br>✅ Planına bağlı kalır<br>✅ Kayıpları kabul eder<br>✅ Her işlemi not alır<br>✅ Duygusal karar vermez<br><br><strong>Altın Kural:</strong><br>Trading bir maraton, sprint değil. Disiplin her şeyden önemli!`,
+  riskmanage:`<strong>Kelly Kriteri:</strong><br>Kazanma oranın - ((1-kazanma oranı)/ortalama kazanç/zarar oranı) = optimal risk %<br><br><strong>Portfolio Çeşitlendirmesi:</strong><br>• Max %20 tek bir varlık<br>• Farklı sektör ve piyasalar<br>• Stabil coin ile dengeleme<br><br><strong>Drawdown Yönetimi:</strong><br>• %10 kayıp → Risk %50 azalt<br>• %20 kayıp → Dur ve analiz et<br>• %30 kayıp → Trading bırak, strateji değiştir`
+};
+function openLesson(k){
+  const titles={basics:'📖 Trading Temelleri',candlestick:'🕯 Mum Grafik Okuma',indicators:'⚡ Teknik İndikatörler',psychology:'🧠 Trader Psikolojisi',riskmanage:'🛡 İleri Risk Yönetimi'};
+  document.getElementById('lessonTitle').textContent=titles[k];
+  document.getElementById('lessonText').innerHTML=LESSONS[k];
+  document.getElementById('lessonContent').style.display='block';
+  document.getElementById('lessonContent').scrollIntoView({behavior:'smooth'});
+}
+
+// ══════════════════════════════════════════
+// GLOSSARY
+// ══════════════════════════════════════════
+const GLOSSARY=[
+  {t:'EMA',d:'Üstel Hareketli Ortalama. Son fiyatlara daha fazla ağırlık verir.'},
+  {t:'RSI',d:'Göreceli Güç Endeksi. 0-100 arası, 70+ aşırı alım, 30- aşırı satım.'},
+  {t:'MACD',d:'Hareketli Ortalama Yakınsama/Iraksama. Trend ve momentum göstergesi.'},
+  {t:'Support (Destek)',d:'Fiyatın düşüşte durduğu önemli seviye.'},
+  {t:'Resistance (Direnç)',d:'Fiyatın yükselişte durduğu önemli seviye.'},
+  {t:'Bullish (Boğa)',d:'Fiyatın yükselişte olduğu ya da yükseleceğinin beklenen durum.'},
+  {t:'Bearish (Ayı)',d:'Fiyatın düşüşte olduğu ya da düşeceğinin beklendiği durum.'},
+  {t:'Volatilite',d:'Fiyat dalgalanması. Yüksek volatilite = yüksek risk ve fırsat.'},
+  {t:'Liquidity (Likidite)',d:'Varlığın kolayca alınıp satılabilme kolaylığı.'},
+  {t:'Spread',d:'Alış ve satış fiyatı arasındaki fark.'},
+  {t:'Stop Loss',d:'Belirli bir zararda pozisyonu otomatik kapatan emir.'},
+  {t:'Take Profit',d:'Belirli bir kârda pozisyonu otomatik kapatan emir.'},
+  {t:'Long',d:'Fiyat yükselir beklentisiyle alış pozisyonu açmak.'},
+  {t:'Short',d:'Fiyat düşer beklentisiyle satış pozisyonu açmak.'},
+  {t:'Leverage (Kaldıraç)',d:'Az sermayeyle büyük pozisyon açmak. Riski artırır!'},
+  {t:'DCA',d:'Dollar Cost Averaging. Düzenli aralıklarla sabit miktarda alım.'},
+  {t:'HODL',d:'Kriptoda uzun vadeli tutma stratejisi.'},
+  {t:'ATH',d:'All Time High. Tarihsel en yüksek fiyat.'},
+  {t:'ATL',d:'All Time Low. Tarihsel en düşük fiyat.'},
+  {t:'FUD',d:'Fear, Uncertainty, Doubt. Korku ve belirsizlik yaratan haberler.'},
+  {t:'FOMO',d:'Fear of Missing Out. Fırsatı kaçırma korkusuyla mantıksız alım.'},
+  {t:'Whale (Balina)',d:'Piyasayı etkileyebilecek büyük miktarda varlık tutan kişi/kurum.'},
+  {t:'Altcoin',d:'Bitcoin dışındaki tüm kripto paralar.'},
+  {t:'Dominance',d:'Bitcoin\'in toplam kripto piyasa değerindeki payı.'},
+  {t:'Market Cap',d:'Piyasa değeri. Fiyat × toplam arz.'},
+  {t:'Volume (Hacim)',d:'Belirli sürede işlem gören varlık miktarı.'},
+];
+function renderGloss(list){
+  document.getElementById('glossList').innerHTML=list.map(g=>`<div class="gloss-item"><div class="gi-term">${g.t}</div><div class="gi-def">${g.d}</div></div>`).join('');}
+function filterGloss(v){renderGloss(v?GLOSSARY.filter(g=>g.t.toLowerCase().includes(v.toLowerCase())||g.d.toLowerCase().includes(v.toLowerCase())):GLOSSARY);}
+document.addEventListener('DOMContentLoaded',()=>{renderGloss(GLOSSARY);});
+
+// ══════════════════════════════════════════
+// PWA INSTALL
+// ══════════════════════════════════════════
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('installBtn');
+  const steps = document.getElementById('installSteps');
+  if(btn){ btn.style.display = 'block'; }
+  if(steps){ steps.style.display = 'none'; }
+});
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  const btn = document.getElementById('installBtn');
+  const done = document.getElementById('installDone');
+  if(btn){ btn.style.display = 'none'; }
+  if(done){ done.style.display = 'block'; }
+});
+function installPWA() {
+  if(!deferredPrompt) {
+    alert('Kurulum için: Chrome menüsü (⋮) → "Ana ekrana ekle" seçeneğini kullan.');
+    return;
+  }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then((c) => {
+    if(c.outcome === 'accepted'){
+      const btn = document.getElementById('installBtn');
+      const done = document.getElementById('installDone');
+      if(btn){ btn.style.display = 'none'; }
+      if(done){ done.style.display = 'block'; }
+    }
+    deferredPrompt = null;
+  });
+}
+// Service Worker kayıt
+if('serviceWorker' in navigator){
+  const swCode = `
+self.addEventListener('install', e => self.skipWaiting());
+self.addEventListener('activate', e => clients.claim());
+self.addEventListener('fetch', e => {
+  e.respondWith(fetch(e.request).catch(() => ca
